@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#263f55">
+    <meta name="description" content="3-5の1年間を振り返る卒業記念クイズ">
+    <title>3-5 1年間振り返りクイズ</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #263f55;
+            --muted: #657681;
+            --cream: #fff7e8;
+            --gold: #f3a530;
+            --coral: #e86f51;
+            --teal: #3a8f85;
+            --white: #fff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: clamp(16px, 4vw, 40px);
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 10% 12%, rgb(255 255 255 / 80%) 0 4px, transparent 5px),
+                linear-gradient(145deg, var(--cream), #ffe2aa 55%, #f8b84e);
+            background-size: 36px 36px, auto;
+            font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+            line-height: 1.7;
+        }
+
+        main {
+            display: grid;
+            min-height: calc(100vh - clamp(32px, 8vw, 80px));
+            place-items: center;
+        }
+
+        .game {
+            width: min(100%, 720px);
+            overflow: hidden;
+            border: 7px solid var(--white);
+            border-radius: 28px;
+            background: rgb(255 255 255 / 96%);
+            box-shadow: 0 18px 50px rgb(112 73 20 / 22%);
+        }
+
+        .game-header {
+            padding: clamp(28px, 7vw, 48px) clamp(22px, 7vw, 54px) 24px;
+            text-align: center;
+        }
+
+        .eyebrow {
+            margin: 0 0 8px;
+            color: #7c5b24;
+            font-size: .86rem;
+            font-weight: bold;
+            letter-spacing: .16em;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(1.8rem, 7vw, 3.2rem);
+            line-height: 1.25;
+        }
+
+        .subtitle {
+            margin: 12px 0 0;
+            color: var(--muted);
+        }
+
+        .progress {
+            height: 10px;
+            margin: 24px 0 0;
+            overflow: hidden;
+            border-radius: 999px;
+            background: #ece6dc;
+        }
+
+        .progress-bar {
+            width: 0;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, var(--gold), var(--coral));
+            transition: width .35s ease;
+        }
+
+        .screen {
+            padding: 0 clamp(22px, 7vw, 54px) clamp(32px, 8vw, 54px);
+        }
+
+        .screen[hidden] {
+            display: none;
+        }
+
+        .start-card,
+        .result-card {
+            padding: clamp(24px, 6vw, 40px);
+            border-radius: 22px;
+            background: var(--cream);
+            text-align: center;
+        }
+
+        .start-card p,
+        .result-card p {
+            margin: 8px 0;
+        }
+
+        .question-number {
+            margin: 0 0 8px;
+            color: var(--teal);
+            font-size: .9rem;
+            font-weight: bold;
+            letter-spacing: .12em;
+        }
+
+        h2 {
+            margin: 0 0 24px;
+            font-size: clamp(1.25rem, 5vw, 1.75rem);
+            line-height: 1.55;
+        }
+
+        .answers {
+            display: grid;
+            gap: 12px;
+        }
+
+        button {
+            min-height: 52px;
+            padding: 12px 18px;
+            border: 2px solid #d9e0e3;
+            border-radius: 14px;
+            color: var(--ink);
+            background: var(--white);
+            font: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform .15s ease, border-color .15s ease, background .15s ease;
+        }
+
+        button:hover {
+            border-color: var(--gold);
+            background: #fffaf0;
+            transform: translateY(-1px);
+        }
+
+        button:focus-visible {
+            outline: 4px solid rgb(58 143 133 / 28%);
+            outline-offset: 2px;
+        }
+
+        button.primary {
+            width: 100%;
+            border-color: var(--ink);
+            color: var(--white);
+            background: var(--ink);
+        }
+
+        button.primary:hover {
+            background: #345371;
+        }
+
+        .answer.correct {
+            border-color: var(--teal);
+            color: #fff;
+            background: var(--teal);
+        }
+
+        .answer.incorrect {
+            border-color: var(--coral);
+            color: #fff;
+            background: var(--coral);
+        }
+
+        .answer:disabled {
+            cursor: default;
+            transform: none;
+        }
+
+        .feedback {
+            min-height: 2.8em;
+            margin: 18px 0 0;
+            color: var(--muted);
+            font-weight: bold;
+        }
+
+        .next {
+            margin-top: 12px;
+        }
+
+        .score {
+            margin: 18px 0 4px;
+            color: var(--coral);
+            font-size: clamp(2.8rem, 13vw, 5rem);
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .rank {
+            margin: 10px 0 18px;
+            font-size: 1.15rem;
+            font-weight: bold;
+        }
+
+        .best {
+            color: var(--muted);
+            font-size: .9rem;
+        }
+
+        .footer {
+            margin: 20px 0 0;
+            color: #947b57;
+            font-size: .78rem;
+            text-align: center;
+        }
+
+        @media (max-width: 520px) {
+            body {
+                padding: 10px;
+            }
+
+            main {
+                min-height: calc(100vh - 20px);
+            }
+
+            .game {
+                border-width: 5px;
+                border-radius: 22px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <section class="game" aria-labelledby="title">
+            <header class="game-header">
+                <p class="eyebrow">千葉県立国府台高校 情報科 3-5</p>
+                <h1 id="title">1年間振り返りクイズ</h1>
+                <p class="subtitle">この1年の思い出を、クイズで振り返ろう！</p>
+                <div class="progress" aria-hidden="true">
+                    <div class="progress-bar" id="progress"></div>
+                </div>
+            </header>
+
+            <div class="screen" id="start-screen">
+                <div class="start-card">
+                    <p>全8問・約3分</p>
+                    <p>正解すると次の問題へ進めます。<br>自分の記憶をたしかめてみよう！</p>
+                </div>
+                <button class="primary next" id="start-button" type="button">クイズを始める</button>
+            </div>
+
+            <div class="screen" id="quiz-screen" hidden>
+                <p class="question-number" id="question-number"></p>
+                <h2 id="question"></h2>
+                <div class="answers" id="answers"></div>
+                <p class="feedback" id="feedback" aria-live="polite"></p>
+                <button class="primary next" id="next-button" type="button" hidden>次の問題へ</button>
+            </div>
+
+            <div class="screen" id="result-screen" hidden>
+                <div class="result-card">
+                    <p>あなたの結果</p>
+                    <p class="score" id="score"></p>
+                    <p class="rank" id="rank"></p>
+                    <p id="result-message"></p>
+                    <p class="best" id="best-score"></p>
+                </div>
+                <button class="primary next" id="retry-button" type="button">もう一度挑戦する</button>
+            </div>
+
+            <p class="footer">3-5の思い出を、これからも大切に。</p>
+        </section>
+    </main>
+
+    <script>
+        const questions = [
+            {
+                question: "この1年で、クラス全員で盛り上がった学校行事はどれ？",
+                answers: ["文化祭", "体育祭", "修学旅行", "球技大会"],
+                correct: 0,
+                explanation: "この1年は文化祭と中夜祭で、クラスのみんなが全力で楽しんだね。"
+            },
+            {
+                question: "担任の門井先生が、仕事を楽しむために大切だと言っていることは？",
+                answers: ["準備をして頑張ること", "誰かに任せること", "何もしないこと", "結果だけを見ること"],
+                correct: 0,
+                explanation: "楽しめるようになるために、準備をすることも大切だと話しているよ。"
+            },
+            {
+                question: "門井先生が好きな仕事に関わっているものは？",
+                answers: ["電車", "飛行機", "船", "自転車"],
+                correct: 0,
+                explanation: "先生は好きな電車に関わる仕事として、システムエンジニアになったんだ。"
+            },
+            {
+                question: "この1年で、門井先生が担任として一緒に過ごしたクラスは？",
+                answers: ["情報科3-5", "情報科3-4", "普通科3-5", "情報科2-5"],
+                correct: 0,
+                explanation: "千葉県立国府台高校・情報科の3-5だよ。"
+            },
+            {
+                question: "先生が「全力で楽しんでいる」と言っているものの一つは？",
+                answers: ["授業", "休憩", "帰宅", "試験勉強だけ"],
+                correct: 0,
+                explanation: "授業や文化祭、中夜祭、担任の仕事を全力で楽しんでいるよ。"
+            },
+            {
+                question: "入学したとき、先生が1年8組で作ったものは？",
+                answers: ["QRコード", "校歌", "時間割", "校門"],
+                correct: 0,
+                explanation: "入学したとき、1年8組ではQRコードを作って迎え入れたんだ。"
+            },
+            {
+                question: "先生が卒業生に伝えたいことは？",
+                answers: ["これからを本気で楽しむ", "今までのことを忘れる", "失敗を避け続ける", "誰かと比べ続ける"],
+                correct: 0,
+                explanation: "やりたいことを実現できるよう、努力しながらこれからを楽しんでほしい。"
+            },
+            {
+                question: "このクイズを終えたあとに、みんなに伝えたい言葉は？",
+                answers: ["ありがとう！", "さようなら", "また明日", "もう一度"],
+                correct: 0,
+                explanation: "1年間一緒に過ごせて、うれしくて楽しかった。ありがとう！"
+            }
+        ];
+
+        const startScreen = document.getElementById("start-screen");
+        const quizScreen = document.getElementById("quiz-screen");
+        const resultScreen = document.getElementById("result-screen");
+        const progress = document.getElementById("progress");
+        const questionNumber = document.getElementById("question-number");
+        const questionElement = document.getElementById("question");
+        const answersElement = document.getElementById("answers");
+        const feedbackElement = document.getElementById("feedback");
+        const nextButton = document.getElementById("next-button");
+        const scoreElement = document.getElementById("score");
+        const rankElement = document.getElementById("rank");
+        const resultMessage = document.getElementById("result-message");
+        const bestScoreElement = document.getElementById("best-score");
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        function showScreen(screen) {
+            [startScreen, quizScreen, resultScreen].forEach((item) => {
+                item.hidden = item !== screen;
+            });
+        }
+
+        function updateProgress() {
+            const completed = currentQuestion / questions.length;
+            progress.style.width = `${completed * 100}%`;
+        }
+
+        function renderQuestion() {
+            const item = questions[currentQuestion];
+            answered = false;
+            questionNumber.textContent = `QUESTION ${currentQuestion + 1} / ${questions.length}`;
+            questionElement.textContent = item.question;
+            feedbackElement.textContent = "";
+            nextButton.hidden = true;
+            answersElement.replaceChildren();
+
+            item.answers.forEach((answer, index) => {
+                const button = document.createElement("button");
+                button.className = "answer";
+                button.type = "button";
+                button.textContent = answer;
+                button.addEventListener("click", () => selectAnswer(index));
+                answersElement.appendChild(button);
+            });
+
+            updateProgress();
+        }
+
+        function selectAnswer(index) {
+            if (answered) {
+                return;
+            }
+
+            answered = true;
+            const item = questions[currentQuestion];
+            const buttons = answersElement.querySelectorAll("button");
+            buttons.forEach((button, buttonIndex) => {
+                button.disabled = true;
+                if (buttonIndex === item.correct) {
+                    button.classList.add("correct");
+                }
+            });
+
+            if (index === item.correct) {
+                score += 1;
+                feedbackElement.textContent = `正解！ ${item.explanation}`;
+            } else {
+                buttons[index].classList.add("incorrect");
+                feedbackElement.textContent = `残念… ${item.explanation}`;
+            }
+
+            nextButton.textContent = currentQuestion === questions.length - 1
+                ? "結果を見る"
+                : "次の問題へ";
+            nextButton.hidden = false;
+            nextButton.focus();
+        }
+
+        function getRank() {
+            if (score === questions.length) {
+                return "卒業記念・完全制覇！";
+            }
+            if (score >= 6) {
+                return "思い出マスター";
+            }
+            if (score >= 4) {
+                return "いい感じの卒業生";
+            }
+            return "もう一度振り返ってみよう";
+        }
+
+        function showResult() {
+            const previousBest = Number(localStorage.getItem("classof2026-best") || 0);
+            const best = Math.max(previousBest, score);
+            localStorage.setItem("classof2026-best", String(best));
+
+            scoreElement.textContent = `${score} / ${questions.length}`;
+            rankElement.textContent = getRank();
+            resultMessage.textContent = score === questions.length
+                ? "1年間の思い出、ばっちり覚えているね！"
+                : "この1年を振り返って、たくさんの思い出を大切にしてね。";
+            bestScoreElement.textContent = `自己ベスト：${best}問正解`;
+            progress.style.width = "100%";
+            showScreen(resultScreen);
+        }
+
+        function startQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            showScreen(quizScreen);
+            renderQuestion();
+        }
+
+        document.getElementById("start-button").addEventListener("click", startQuiz);
+        document.getElementById("retry-button").addEventListener("click", startQuiz);
+        nextButton.addEventListener("click", () => {
+            currentQuestion += 1;
+            if (currentQuestion < questions.length) {
+                renderQuestion();
+            } else {
+                showResult();
+            }
+        });
+    </script>
+</body>
+</html>
