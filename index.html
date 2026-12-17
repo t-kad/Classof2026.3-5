@@ -3,465 +3,1498 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#263f55">
-    <meta name="description" content="3-5の1年間を振り返る卒業記念クイズ">
-    <title>3-5 1年間振り返りクイズ</title>
+    <meta name="theme-color" content="#172d3a">
+    <meta name="description" content="国府台高校 情報科3-5、みんなの色と思い出でたどる一年間。">
+    <title>3-5の、色と記憶の一年。</title>
     <style>
         :root {
             color-scheme: light;
-            --ink: #263f55;
-            --muted: #657681;
-            --cream: #fff7e8;
-            --gold: #f3a530;
-            --coral: #e86f51;
-            --teal: #3a8f85;
+            --ink: #172d3a;
+            --muted: #6c7d82;
+            --paper: #fbf8f2;
+            --line: #e7e2d9;
             --white: #fff;
+            --teal: #74b8ad;
+            --coral: #e99b87;
+            --gold: #efc76e;
+            --lavender: #a9a0ca;
         }
 
         * {
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            min-height: 100vh;
             margin: 0;
-            padding: clamp(16px, 4vw, 40px);
             color: var(--ink);
-            background:
-                radial-gradient(circle at 10% 12%, rgb(255 255 255 / 80%) 0 4px, transparent 5px),
-                linear-gradient(145deg, var(--cream), #ffe2aa 55%, #f8b84e);
-            background-size: 36px 36px, auto;
+            background: var(--paper);
             font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
             line-height: 1.7;
         }
 
-        main {
-            display: grid;
-            min-height: calc(100vh - clamp(32px, 8vw, 80px));
-            place-items: center;
-        }
-
-        .game {
-            width: min(100%, 720px);
-            overflow: hidden;
-            border: 7px solid var(--white);
-            border-radius: 28px;
-            background: rgb(255 255 255 / 96%);
-            box-shadow: 0 18px 50px rgb(112 73 20 / 22%);
-        }
-
-        .game-header {
-            padding: clamp(28px, 7vw, 48px) clamp(22px, 7vw, 54px) 24px;
-            text-align: center;
-        }
-
-        .eyebrow {
-            margin: 0 0 8px;
-            color: #7c5b24;
-            font-size: .86rem;
-            font-weight: bold;
-            letter-spacing: .16em;
-        }
-
-        h1 {
-            margin: 0;
-            font-size: clamp(1.8rem, 7vw, 3.2rem);
-            line-height: 1.25;
-        }
-
-        .subtitle {
-            margin: 12px 0 0;
-            color: var(--muted);
-        }
-
-        .progress {
-            height: 10px;
-            margin: 24px 0 0;
-            overflow: hidden;
-            border-radius: 999px;
-            background: #ece6dc;
-        }
-
-        .progress-bar {
-            width: 0;
-            height: 100%;
-            border-radius: inherit;
-            background: linear-gradient(90deg, var(--gold), var(--coral));
-            transition: width .35s ease;
-        }
-
-        .screen {
-            padding: 0 clamp(22px, 7vw, 54px) clamp(32px, 8vw, 54px);
-        }
-
-        .screen[hidden] {
-            display: none;
-        }
-
-        .start-card,
-        .result-card {
-            padding: clamp(24px, 6vw, 40px);
-            border-radius: 22px;
-            background: var(--cream);
-            text-align: center;
-        }
-
-        .start-card p,
-        .result-card p {
-            margin: 8px 0;
-        }
-
-        .question-number {
-            margin: 0 0 8px;
-            color: var(--teal);
-            font-size: .9rem;
-            font-weight: bold;
-            letter-spacing: .12em;
-        }
-
-        h2 {
-            margin: 0 0 24px;
-            font-size: clamp(1.25rem, 5vw, 1.75rem);
-            line-height: 1.55;
-        }
-
-        .answers {
-            display: grid;
-            gap: 12px;
+        button,
+        input,
+        textarea,
+        select {
+            font: inherit;
         }
 
         button {
-            min-height: 52px;
-            padding: 12px 18px;
-            border: 2px solid #d9e0e3;
-            border-radius: 14px;
-            color: var(--ink);
-            background: var(--white);
-            font: inherit;
-            font-weight: bold;
             cursor: pointer;
-            transition: transform .15s ease, border-color .15s ease, background .15s ease;
         }
 
-        button:hover {
-            border-color: var(--gold);
-            background: #fffaf0;
-            transform: translateY(-1px);
+        button:focus-visible,
+        input:focus-visible,
+        textarea:focus-visible,
+        select:focus-visible {
+            outline: 3px solid rgb(58 143 133 / 45%);
+            outline-offset: 3px;
         }
 
-        button:focus-visible {
-            outline: 4px solid rgb(58 143 133 / 28%);
-            outline-offset: 2px;
+        [hidden] {
+            display: none !important;
         }
 
-        button.primary {
+        .hero {
+            min-height: 90vh;
+            display: grid;
+            align-items: center;
+            padding: clamp(32px, 8vw, 100px) 7vw;
+            color: #fffaf0;
+            background:
+                radial-gradient(ellipse at 82% 24%, rgb(239 199 110 / 42%), transparent 29%),
+                radial-gradient(ellipse at 12% 84%, rgb(116 184 173 / 35%), transparent 32%),
+                linear-gradient(135deg, #172d3a, #284756 58%, #46565b);
+        }
+
+        .hero-inner {
+            width: min(100%, 980px);
+            margin: auto;
+        }
+
+        .eyebrow {
+            margin: 0 0 18px;
+            color: #e9c987;
+            font-size: .82rem;
+            font-weight: 700;
+            letter-spacing: .18em;
+        }
+
+        h1 {
+            max-width: 760px;
+            margin: 0;
+            font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+            font-size: clamp(2.6rem, 8vw, 6.4rem);
+            font-weight: 500;
+            letter-spacing: .035em;
+            line-height: 1.2;
+        }
+
+        .hero-copy {
+            max-width: 600px;
+            margin: 24px 0 0;
+            color: rgb(255 250 240 / 82%);
+            font-size: clamp(1rem, 2vw, 1.2rem);
+        }
+
+        .hero-dots {
+            display: flex;
+            gap: 9px;
+            margin-top: 30px;
+        }
+
+        .hero-dots span {
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: var(--dot);
+        }
+
+        .content {
+            width: min(1100px, calc(100% - 40px));
+            margin: 0 auto;
+        }
+
+        .welcome {
+            position: relative;
+            width: min(720px, calc(100% - 32px));
+            margin: -74px auto 80px;
+            padding: clamp(24px, 6vw, 54px);
+            border: 1px solid rgb(23 45 58 / 8%);
+            border-radius: 24px;
+            background: var(--white);
+            box-shadow: 0 22px 70px rgb(23 45 58 / 12%);
+        }
+
+        .welcome h2,
+        .section-heading h2 {
+            margin: 0;
+            font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+            font-size: clamp(1.7rem, 4vw, 2.5rem);
+            font-weight: 500;
+            line-height: 1.35;
+        }
+
+        .welcome-intro {
+            margin: 12px 0 26px;
+            color: var(--muted);
+        }
+
+        .field-label {
+            display: block;
+            margin: 0 0 7px;
+            font-size: .9rem;
+            font-weight: 700;
+        }
+
+        input[type="text"],
+        textarea,
+        select {
             width: 100%;
+            border: 1px solid #d9e0dc;
+            border-radius: 11px;
+            color: var(--ink);
+            background: #fff;
+        }
+
+        input[type="text"],
+        select {
+            min-height: 48px;
+            padding: 10px 13px;
+        }
+
+        textarea {
+            min-height: 92px;
+            padding: 12px 13px;
+            resize: vertical;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #9aa5a5;
+        }
+
+        .hint {
+            margin: 6px 0 0;
+            color: var(--muted);
+            font-size: .82rem;
+        }
+
+        .prompt-list {
+            display: grid;
+            gap: 16px;
+            margin: 25px 0;
+        }
+
+        .prompt {
+            padding-top: 15px;
+            border-top: 1px solid var(--line);
+        }
+
+        .prompt-title {
+            margin: 0 0 8px;
+            font-size: .93rem;
+            font-weight: 700;
+        }
+
+        .prompt-title span {
+            margin-left: 7px;
+            color: var(--muted);
+            font-size: .76rem;
+            font-weight: 400;
+        }
+
+        .color-picker {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 12px 0 0;
+        }
+
+        .color-option {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border: 2px solid transparent;
+            border-radius: 50%;
+            background: var(--swatch);
+            cursor: pointer;
+        }
+
+        .color-option input {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+        }
+
+        .color-option:has(input:checked) {
             border-color: var(--ink);
-            color: var(--white);
+            box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--ink);
+        }
+
+        .color-option:focus-within {
+            outline: 3px solid rgb(58 143 133 / 45%);
+            outline-offset: 4px;
+        }
+
+        .primary,
+        .secondary,
+        .text-button {
+            min-height: 48px;
+            border: 0;
+            border-radius: 999px;
+            font-weight: 700;
+        }
+
+        .primary {
+            width: 100%;
+            padding: 12px 22px;
+            color: white;
             background: var(--ink);
         }
 
-        button.primary:hover {
-            background: #345371;
+        .primary:hover {
+            background: #2b4a58;
         }
 
-        .answer.correct {
-            border-color: var(--teal);
-            color: #fff;
-            background: var(--teal);
+        .secondary {
+            padding: 10px 19px;
+            border: 1px solid #cbd4d1;
+            color: var(--ink);
+            background: #fff;
         }
 
-        .answer.incorrect {
-            border-color: var(--coral);
-            color: #fff;
-            background: var(--coral);
+        .secondary:hover {
+            background: #f1f5f2;
         }
 
-        .answer:disabled {
-            cursor: default;
-            transform: none;
-        }
-
-        .feedback {
-            min-height: 2.8em;
-            margin: 18px 0 0;
+        .text-button {
+            min-height: 40px;
+            padding: 6px 10px;
             color: var(--muted);
-            font-weight: bold;
+            background: transparent;
+            text-decoration: underline;
+            text-underline-offset: 3px;
         }
 
-        .next {
-            margin-top: 12px;
+        .privacy-note {
+            margin: 16px 0 0;
+            padding: 12px 14px;
+            border-radius: 10px;
+            color: #596966;
+            background: #f3f5ef;
+            font-size: .8rem;
         }
 
-        .score {
-            margin: 18px 0 4px;
-            color: var(--coral);
-            font-size: clamp(2.8rem, 13vw, 5rem);
-            font-weight: 900;
-            line-height: 1;
+        .main-content {
+            padding: 20px 0 90px;
         }
 
-        .rank {
-            margin: 10px 0 18px;
-            font-size: 1.15rem;
-            font-weight: bold;
+        .section {
+            padding: 58px 0;
+            scroll-margin-top: 20px;
         }
 
-        .best {
+        .section-heading {
+            margin-bottom: 25px;
+        }
+
+        .section-heading .eyebrow {
+            margin-bottom: 8px;
+            color: #9a7951;
+        }
+
+        .section-heading p {
+            max-width: 690px;
+            margin: 10px 0 0;
             color: var(--muted);
-            font-size: .9rem;
         }
 
-        .footer {
-            margin: 20px 0 0;
-            color: #947b57;
+        .notice {
+            margin: 0 0 18px;
+            padding: 12px 16px;
+            border-left: 3px solid var(--gold);
+            border-radius: 0 10px 10px 0;
+            color: #596966;
+            background: #f2efe7;
+            font-size: .85rem;
+        }
+
+        .timeline-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .timeline-controls p {
+            margin: 0;
+            color: var(--muted);
+            font-size: .85rem;
+        }
+
+        .scroll-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .scroll-buttons button {
+            width: 42px;
+            height: 42px;
+            border: 1px solid #d6ddd8;
+            border-radius: 50%;
+            color: var(--ink);
+            background: #fff;
+            font-size: 1.2rem;
+        }
+
+        .timeline-scroll {
+            overflow-x: auto;
+            padding: 10px 2px 24px;
+            scrollbar-color: #b8c5bd #eeeae2;
+            scrollbar-width: thin;
+        }
+
+        .timeline {
+            position: relative;
+            display: grid;
+            grid-auto-columns: minmax(265px, 1fr);
+            grid-auto-flow: column;
+            gap: 16px;
+            width: max-content;
+            min-width: 100%;
+            padding: 26px 8px 8px;
+        }
+
+        .timeline::before {
+            position: absolute;
+            top: 10px;
+            right: 8px;
+            left: 8px;
+            height: 5px;
+            border-radius: 99px;
+            background: var(--year-gradient, linear-gradient(90deg, #85bdb3, #bad2a4 23%, #efcb7d 45%, #e99b87 65%, #b4a4ca 84%, #8aabb7));
+            content: "";
+        }
+
+        .month-card {
+            position: relative;
+            min-height: 315px;
+            padding: 21px 19px 17px;
+            border: 1px solid #e8e4dc;
+            border-radius: 17px;
+            background: rgb(255 255 255 / 90%);
+            box-shadow: 0 8px 24px rgb(23 45 58 / 5%);
+        }
+
+        .month-card::before {
+            position: absolute;
+            top: -23px;
+            left: 25px;
+            width: 13px;
+            height: 13px;
+            border: 3px solid var(--paper);
+            border-radius: 50%;
+            background: var(--month-color);
+            box-shadow: 0 0 0 2px var(--month-color);
+            content: "";
+        }
+
+        .month-card.is-selected {
+            border-color: var(--month-color);
+            box-shadow: 0 0 0 2px var(--month-color), 0 10px 26px rgb(23 45 58 / 8%);
+        }
+
+        .month-select {
+            display: flex;
+            width: 100%;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 0 0 11px;
+            border: 0;
+            border-bottom: 1px solid var(--line);
+            color: var(--ink);
+            background: transparent;
+            text-align: left;
+        }
+
+        .month-select strong {
+            font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+            font-size: 1.4rem;
+            font-weight: 500;
+        }
+
+        .month-select span {
+            color: var(--muted);
+            font-size: .76rem;
+        }
+
+        .event-list {
+            display: grid;
+            gap: 8px;
+            margin: 13px 0 14px;
+        }
+
+        .event {
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: #f5f2eb;
+            font-size: .8rem;
+            line-height: 1.5;
+        }
+
+        .event time {
+            display: block;
+            color: #90784f;
+            font-size: .73rem;
+            font-weight: 700;
+        }
+
+        .month-memory-count {
+            margin: auto 0 0;
+            color: var(--muted);
+            font-size: .75rem;
+        }
+
+        .empty-month {
+            margin: 18px 0;
+            color: #87918e;
+            font-size: .82rem;
+        }
+
+        .memory-stack {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        .memory-chip {
+            max-width: 100%;
+            padding: 9px 11px;
+            border: 1px solid rgb(23 45 58 / 6%);
+            border-radius: 12px 12px 12px 4px;
+            background: var(--memory-color);
+            box-shadow: 0 3px 8px rgb(23 45 58 / 7%);
+            overflow-wrap: anywhere;
+            transform: rotate(var(--tilt));
+        }
+
+        .memory-chip p {
+            margin: 0;
             font-size: .78rem;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+
+        .memory-chip small {
+            display: block;
+            margin-top: 4px;
+            color: #45555a;
+            font-size: .69rem;
+            text-align: right;
+        }
+
+        .report-button {
+            display: block;
+            min-height: 28px;
+            margin: 4px 0 0 auto;
+            padding: 2px 6px;
+            border: 0;
+            color: #6c6260;
+            background: transparent;
+            font-size: .7rem;
+            font-weight: 400;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .composer {
+            margin-top: 28px;
+            padding: clamp(20px, 4vw, 32px);
+            border: 1px solid #e6e1d8;
+            border-radius: 18px;
+            background: #fff;
+        }
+
+        .composer h3 {
+            margin: 0 0 4px;
+            font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+            font-size: 1.4rem;
+            font-weight: 500;
+        }
+
+        .composer > p {
+            margin: 0 0 18px;
+            color: var(--muted);
+            font-size: .87rem;
+        }
+
+        .composer-fields {
+            display: grid;
+            grid-template-columns: minmax(190px, .75fr) 1.5fr;
+            gap: 15px;
+        }
+
+        .composer .field {
+            margin-bottom: 14px;
+        }
+
+        .composer .primary {
+            width: auto;
+            min-width: 200px;
+            margin-top: 16px;
+        }
+
+        .counter {
+            margin: 4px 0 0;
+            color: var(--muted);
+            font-size: .76rem;
+            text-align: right;
+        }
+
+        .status {
+            min-height: 1.5em;
+            margin: 12px 0 0;
+            color: #8a5147;
+            font-size: .85rem;
+        }
+
+        .jump-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 23px;
+            color: var(--ink);
+            font-weight: 700;
+            text-decoration-color: #b6a47f;
+            text-underline-offset: 4px;
+        }
+
+        .letter-section {
+            margin-top: 30px;
+            padding: clamp(25px, 6vw, 55px);
+            border-radius: 24px;
+            background:
+                radial-gradient(circle at 90% 5%, rgb(239 199 110 / 23%), transparent 25%),
+                linear-gradient(135deg, #eef2eb, #f8efe2);
+        }
+
+        .letter-wall {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 14px;
+            margin: 28px 0;
+        }
+
+        .letter-card {
+            min-height: 150px;
+            padding: 20px 19px;
+            border-radius: 4px 17px 17px 17px;
+            background: var(--letter-color);
+            box-shadow: 0 8px 20px rgb(23 45 58 / 8%);
+            transform: rotate(var(--tilt));
+        }
+
+        .letter-card p {
+            margin: 0;
+            font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+        }
+
+        .letter-card small {
+            display: block;
+            margin-top: 17px;
+            color: #45555a;
+            font-family: "Yu Gothic", Meiryo, sans-serif;
+            font-size: .77rem;
+            text-align: right;
+        }
+
+        .empty-wall {
+            grid-column: 1 / -1;
+            margin: 0;
+            padding: 25px;
+            border: 1px dashed #c9c8b9;
+            border-radius: 14px;
+            color: var(--muted);
             text-align: center;
         }
 
-        @media (max-width: 520px) {
-            body {
-                padding: 10px;
+        .teacher-note {
+            position: relative;
+            max-width: 760px;
+            margin: 65px auto 0;
+            padding: clamp(25px, 5vw, 42px);
+            border-radius: 18px;
+            color: #fffaf0;
+            background: #243f4b;
+        }
+
+        .teacher-note .eyebrow {
+            margin-bottom: 12px;
+        }
+
+        .teacher-note blockquote {
+            margin: 0;
+            font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+            font-size: clamp(1.15rem, 3vw, 1.65rem);
+            line-height: 1.8;
+        }
+
+        .teacher-note .signature {
+            margin: 18px 0 0;
+            color: #e9c987;
+            text-align: right;
+        }
+
+        .top-link {
+            display: block;
+            width: fit-content;
+            margin: 35px auto 0;
+            color: var(--muted);
+            font-size: .88rem;
+        }
+
+        footer {
+            padding: 22px 20px;
+            color: #f4ede0;
+            background: var(--ink);
+            font-size: .8rem;
+            text-align: center;
+        }
+
+        @media (max-width: 620px) {
+            .hero {
+                min-height: 76vh;
             }
 
-            main {
-                min-height: calc(100vh - 20px);
+            .welcome {
+                margin-top: -50px;
             }
 
-            .game {
-                border-width: 5px;
-                border-radius: 22px;
+            .composer-fields {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .composer .primary {
+                width: 100%;
+            }
+
+            .timeline {
+                grid-auto-columns: minmax(255px, 82vw);
+            }
+
+            .timeline-controls {
+                align-items: flex-start;
             }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            * {
+            *,
+            *::before,
+            *::after {
                 scroll-behavior: auto !important;
-                transition: none !important;
+                transition-duration: .01ms !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
             }
         }
     </style>
 </head>
 <body>
+    <header class="hero" id="top">
+        <div class="hero-inner">
+            <p class="eyebrow">千葉県立国府台高校 情報科 3-5</p>
+            <h1>3-5の、色と<br>記憶の一年。</h1>
+            <p class="hero-copy">同じ一年を過ごしたみんなへ。思い出も、気持ちも、それぞれ違っていい。<br>ここに、あなたの色をひとつ残していってください。</p>
+            <div class="hero-dots" aria-hidden="true">
+                <span style="--dot:#74b8ad"></span><span style="--dot:#efc76e"></span>
+                <span style="--dot:#e99b87"></span><span style="--dot:#a9a0ca"></span>
+                <span style="--dot:#9ab7c4"></span>
+            </div>
+        </div>
+    </header>
+
     <main>
-        <section class="game" aria-labelledby="title">
-            <header class="game-header">
-                <p class="eyebrow">千葉県立国府台高校 情報科 3-5</p>
-                <h1 id="title">1年間振り返りクイズ</h1>
-                <p class="subtitle">この1年の思い出を、クイズで振り返ろう！</p>
-                <div class="progress" aria-hidden="true">
-                    <div class="progress-bar" id="progress"></div>
-                </div>
-            </header>
+        <section class="welcome" id="welcome" aria-labelledby="welcome-heading">
+            <h2 id="welcome-heading">まずは、あなたのこと。</h2>
+            <p class="welcome-intro">ニックネームを教えてください。思い出は書けるものだけで大丈夫。パスして年表に進むこともできます。</p>
+            <form id="welcome-form">
+                <label class="field-label" for="nickname">ニックネーム <span aria-hidden="true">*</span></label>
+                <input id="nickname" name="nickname" type="text" maxlength="20" autocomplete="nickname" placeholder="みんなに呼ばれている名前" required>
+                <p class="hint">20文字まで。コメントにはこの名前が表示されます。</p>
 
-            <div class="screen" id="start-screen">
-                <div class="start-card">
-                    <p>全8問・約3分</p>
-                    <p>正解すると次の問題へ進めます。<br>自分の記憶をたしかめてみよう！</p>
-                </div>
-                <button class="primary next" id="start-button" type="button">クイズを始める</button>
-            </div>
-
-            <div class="screen" id="quiz-screen" hidden>
-                <p class="question-number" id="question-number"></p>
-                <h2 id="question"></h2>
-                <div class="answers" id="answers"></div>
-                <p class="feedback" id="feedback" aria-live="polite"></p>
-                <button class="primary next" id="next-button" type="button" hidden>次の問題へ</button>
-            </div>
-
-            <div class="screen" id="result-screen" hidden>
-                <div class="result-card">
-                    <p>あなたの結果</p>
-                    <p class="score" id="score"></p>
-                    <p class="rank" id="rank"></p>
-                    <p id="result-message"></p>
-                    <p class="best" id="best-score"></p>
-                </div>
-                <button class="primary next" id="retry-button" type="button">もう一度挑戦する</button>
-            </div>
-
-            <p class="footer">3-5の思い出を、これからも大切に。</p>
+                <div class="prompt-list" id="prompt-list"></div>
+                <button class="primary" type="submit">年表を見にいく</button>
+                <p class="status" id="welcome-status" aria-live="polite"></p>
+                <p class="privacy-note" id="storage-note"></p>
+            </form>
         </section>
+
+        <div class="main-content content" id="main-content" hidden>
+            <section class="section" id="timeline-section" aria-labelledby="timeline-heading">
+                <div class="section-heading">
+                    <p class="eyebrow">APRIL 2026 — MARCH 2027</p>
+                    <h2 id="timeline-heading">みんなでたどる、12か月。</h2>
+                    <p>横にスクロールして一年を旅しよう。月を選ぶと、その頃の気持ちを書き残せます。出来事がない時期の思い出も歓迎です。</p>
+                </div>
+                <p class="notice" id="timeline-notice">どんな気持ちも、あなたの大切な記憶です。書きたくないことは書かなくて大丈夫。</p>
+                <div class="timeline-controls">
+                    <p>月を選んで、思い出を置いてみよう</p>
+                    <div class="scroll-buttons">
+                        <button type="button" id="timeline-prev" aria-label="前の月へ">←</button>
+                        <button type="button" id="timeline-next" aria-label="次の月へ">→</button>
+                    </div>
+                </div>
+                <div class="timeline-scroll" id="timeline-scroll" tabindex="0" aria-label="2026年4月から2027年3月までの横スクロール年表">
+                    <div class="timeline" id="timeline"></div>
+                </div>
+                <form class="composer" id="memory-form">
+                    <h3 id="composer-heading">この時期のことを残す</h3>
+                    <p id="composer-month-label">年表から月を選んでください。</p>
+                    <div class="composer-fields">
+                        <div class="field">
+                            <label class="field-label" for="event-select">どのあたりの思い出？</label>
+                            <select id="event-select" name="event"></select>
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="memory-text">思い出・気持ち</label>
+                            <textarea id="memory-text" name="memory" maxlength="240" placeholder="ひとことでも、書かなくても大丈夫です。"></textarea>
+                            <p class="counter"><span id="memory-count">0</span> / 240</p>
+                        </div>
+                    </div>
+                    <span class="field-label">今の気持ちに近い色</span>
+                    <div class="color-picker" role="radiogroup" aria-label="思い出の色" data-color-picker="memory-color"></div>
+                    <button class="primary" type="submit">この色と思い出を残す</button>
+                    <p class="status" id="memory-status" aria-live="polite"></p>
+                </form>
+                <a class="jump-link" href="#letter-section">みんなへの言葉を残す <span aria-hidden="true">↓</span></a>
+            </section>
+
+            <section class="section letter-section" id="letter-section" aria-labelledby="letter-heading">
+                <div class="section-heading">
+                    <p class="eyebrow">A LITTLE NOTE FOR EVERYONE</p>
+                    <h2 id="letter-heading">最後に、みんなへ。</h2>
+                    <p>今、クラスのみんなに伝えたいことをひとこと。あなたが選んだ色で、寄せ書きが少しずつ育っていきます。</p>
+                </div>
+                <form class="composer" id="letter-form">
+                    <div class="composer-fields">
+                        <div class="field">
+                            <label class="field-label" for="letter-nickname">ニックネーム</label>
+                            <input id="letter-nickname" type="text" maxlength="20" readonly>
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="letter-text">みんなに伝えたいこと</label>
+                            <textarea id="letter-text" maxlength="240" placeholder="ありがとう、でも、これからのことでも。あなたの言葉でどうぞ。"></textarea>
+                            <p class="counter"><span id="letter-count">0</span> / 240</p>
+                        </div>
+                    </div>
+                    <span class="field-label">あなたの言葉の色</span>
+                    <div class="color-picker" role="radiogroup" aria-label="寄せ書きの色" data-color-picker="letter-color"></div>
+                    <button class="primary" type="submit">この言葉をみんなへ送る</button>
+                    <p class="status" id="letter-status" aria-live="polite"></p>
+                </form>
+                <div class="letter-wall" id="letter-wall" aria-live="polite"></div>
+
+                <aside class="teacher-note" aria-labelledby="teacher-heading">
+                    <p class="eyebrow" id="teacher-heading">FROM YOUR HOMEROOM TEACHER</p>
+                    <blockquote>やりたいことを実現できるよう、努力しながらこれからを楽しんでほしい。</blockquote>
+                    <p class="signature">担任より</p>
+                </aside>
+                <a class="top-link" href="#timeline-section">↑ 年表に戻る</a>
+            </section>
+        </div>
     </main>
 
+    <footer>3-5の思い出を、それぞれの色で。<br>みんなの歩幅で、これからへ。</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
     <script>
-        const questions = [
-            {
-                question: "この1年で、クラス全員で盛り上がった学校行事はどれ？",
-                answers: ["文化祭", "体育祭", "修学旅行", "球技大会"],
-                correct: 0,
-                explanation: "この1年は文化祭と中夜祭で、クラスのみんなが全力で楽しんだね。"
-            },
-            {
-                question: "担任の門井先生が、仕事を楽しむために大切だと言っていることは？",
-                answers: ["準備をして頑張ること", "誰かに任せること", "何もしないこと", "結果だけを見ること"],
-                correct: 0,
-                explanation: "楽しめるようになるために、準備をすることも大切だと話しているよ。"
-            },
-            {
-                question: "門井先生が好きな仕事に関わっているものは？",
-                answers: ["電車", "飛行機", "船", "自転車"],
-                correct: 0,
-                explanation: "先生は好きな電車に関わる仕事として、システムエンジニアになったんだ。"
-            },
-            {
-                question: "この1年で、門井先生が担任として一緒に過ごしたクラスは？",
-                answers: ["情報科3-5", "情報科3-4", "普通科3-5", "情報科2-5"],
-                correct: 0,
-                explanation: "千葉県立国府台高校・情報科の3-5だよ。"
-            },
-            {
-                question: "先生が「全力で楽しんでいる」と言っているものの一つは？",
-                answers: ["授業", "休憩", "帰宅", "試験勉強だけ"],
-                correct: 0,
-                explanation: "授業や文化祭、中夜祭、担任の仕事を全力で楽しんでいるよ。"
-            },
-            {
-                question: "入学したとき、先生が1年8組で作ったものは？",
-                answers: ["QRコード", "校歌", "時間割", "校門"],
-                correct: 0,
-                explanation: "入学したとき、1年8組ではQRコードを作って迎え入れたんだ。"
-            },
-            {
-                question: "先生が卒業生に伝えたいことは？",
-                answers: ["これからを本気で楽しむ", "今までのことを忘れる", "失敗を避け続ける", "誰かと比べ続ける"],
-                correct: 0,
-                explanation: "やりたいことを実現できるよう、努力しながらこれからを楽しんでほしい。"
-            },
-            {
-                question: "このクイズを終えたあとに、みんなに伝えたい言葉は？",
-                answers: ["ありがとう！", "さようなら", "また明日", "もう一度"],
-                correct: 0,
-                explanation: "1年間一緒に過ごせて、うれしくて楽しかった。ありがとう！"
-            }
+        const months = [
+            { id: "2026-04", label: "2026年4月", short: "4月", color: "#85bdb3", events: [
+                ["4/6", "始業式・クラス発表"], ["4/28〜4/30", "球技大会"]
+            ] },
+            { id: "2026-05", label: "2026年5月", short: "5月", color: "#a9c49b", events: [
+                ["5/2〜5/6", "ゴールデンウィーク"], ["5/7", "球技大会表彰式"], ["5/21〜5/26", "1学期中間考査"]
+            ] },
+            { id: "2026-06", label: "2026年6月", short: "6月", color: "#d0c77c", events: [
+                ["6/15〜6/19", "三者面談"]
+            ] },
+            { id: "2026-07", label: "2026年7月", short: "7月", color: "#efc76e", events: [
+                ["7/2〜7/7", "1学期期末考査"], ["7/17", "1学期終業式"], ["7/18〜8/31", "夏休み・鴻陵祭の準備"]
+            ] },
+            { id: "2026-08", label: "2026年8月", short: "8月", color: "#edb378", events: [
+                ["7/18〜8/31", "夏休み・鴻陵祭の準備"]
+            ] },
+            { id: "2026-09", label: "2026年9月", short: "9月", color: "#e99b87", events: [
+                ["9/5〜9/6", "鴻陵祭・中後夜祭"], ["9/10", "鴻陵祭閉祭式・結果発表"]
+            ] },
+            { id: "2026-10", label: "2026年10月", short: "10月", color: "#d89c9e", events: [
+                ["10/22〜10/27", "2学期中間考査"]
+            ] },
+            { id: "2026-11", label: "2026年11月", short: "11月", color: "#b5a2c5", events: [
+                ["11/10", "学年レク『先生たちの失われた記憶』"]
+            ] },
+            { id: "2026-12", label: "2026年12月", short: "12月", color: "#9babc5", events: [
+                ["12/7〜12/10", "2学期期末考査"], ["12/22", "2学期終業式"], ["12/23〜1/6", "冬休み"]
+            ] },
+            { id: "2027-01", label: "2027年1月", short: "1月", color: "#8aabb7", events: [
+                ["12/23〜1/6", "冬休み"], ["1/7", "3学期始業式"], ["1/16〜1/17", "大学共通テスト"],
+                ["1/22", "最終登校日（最後の授業日）"], ["1/25〜3/3", "自宅学習期間"]
+            ] },
+            { id: "2027-02", label: "2027年2月", short: "2月", color: "#8bb9b0", events: [
+                ["1/25〜3/3", "自宅学習期間"]
+            ] },
+            { id: "2027-03", label: "2027年3月", short: "3月", color: "#9ebda0", events: [
+                ["1/25〜3/3", "自宅学習期間"], ["3/4", "卒業式予行"], ["3/5", "卒業証書授与式"]
+            ] }
         ];
 
-        const startScreen = document.getElementById("start-screen");
-        const quizScreen = document.getElementById("quiz-screen");
-        const resultScreen = document.getElementById("result-screen");
-        const progress = document.getElementById("progress");
-        const questionNumber = document.getElementById("question-number");
-        const questionElement = document.getElementById("question");
-        const answersElement = document.getElementById("answers");
-        const feedbackElement = document.getElementById("feedback");
-        const nextButton = document.getElementById("next-button");
-        const scoreElement = document.getElementById("score");
-        const rankElement = document.getElementById("rank");
-        const resultMessage = document.getElementById("result-message");
-        const bestScoreElement = document.getElementById("best-score");
+        const colors = [
+            { name: "朝の空", value: "#b9dbe0" },
+            { name: "若葉", value: "#c5dbb4" },
+            { name: "ひだまり", value: "#f5dda0" },
+            { name: "夕焼け", value: "#f0b5a1" },
+            { name: "藤色", value: "#d0c4e3" },
+            { name: "海", value: "#a9c5df" },
+            { name: "桜", value: "#f0c5d0" },
+            { name: "白", value: "#f1efe8" }
+        ];
+        const prompts = [
+            { id: "welcome-class", month: "2026-04", event: "始業式・クラス発表", title: "始業式・クラス発表の日、どんな気持ちだった？" },
+            { id: "welcome-sports", month: "2026-04", event: "球技大会", title: "球技大会の思い出や気持ちは？" },
+            { id: "welcome-festival", month: "2026-09", event: "鴻陵祭・中後夜祭", title: "鴻陵祭の思い出や気持ちは？" }
+        ];
+        const storageKey = "classof2026-memories-v1";
+        const channel = "classof2026-memories";
+        const palette = colors.map((color) => color.value);
+        let nickname = "";
+        let selectedMonth = months[0].id;
+        let memories = [];
+        let letters = [];
+        let storageError = "";
+        let remoteReady = Promise.resolve();
+        let supabaseClient = null;
+        const supabaseSettings = window.CLASSOF2026_SUPABASE || {};
+        const remoteRequested = Boolean(supabaseSettings.url || supabaseSettings.anonKey);
 
-        let currentQuestion = 0;
-        let score = 0;
-        let answered = false;
+        if (remoteRequested && supabaseSettings.url && supabaseSettings.anonKey && window.supabase) {
+            try {
+                supabaseClient = window.supabase.createClient(supabaseSettings.url, supabaseSettings.anonKey);
+            } catch (error) {
+                storageError = "Supabaseの接続設定を確認してください。";
+            }
+        } else if (remoteRequested) {
+            storageError = "SupabaseのURL・公開キー・ライブラリ設定を確認してください。";
+        }
 
-        function showScreen(screen) {
-            [startScreen, quizScreen, resultScreen].forEach((item) => {
-                item.hidden = item !== screen;
+        const promptList = document.getElementById("prompt-list");
+        const timelineElement = document.getElementById("timeline");
+        const timelineScroll = document.getElementById("timeline-scroll");
+        const eventSelect = document.getElementById("event-select");
+        const welcomeForm = document.getElementById("welcome-form");
+        const memoryForm = document.getElementById("memory-form");
+        const letterForm = document.getElementById("letter-form");
+
+        function escapeText(value) {
+            return String(value);
+        }
+
+        function createColorPicker(container, groupName, selectedColor) {
+            container.replaceChildren();
+            colors.forEach((color, index) => {
+                const label = document.createElement("label");
+                label.className = "color-option";
+                label.style.setProperty("--swatch", color.value);
+                label.title = color.name;
+                const input = document.createElement("input");
+                input.type = "radio";
+                input.name = groupName;
+                input.value = color.value;
+                input.setAttribute("aria-label", color.name);
+                input.checked = color.value === selectedColor || (!selectedColor && index === 0);
+                label.append(input);
+                container.append(label);
             });
         }
 
-        function updateProgress() {
-            const completed = currentQuestion / questions.length;
-            progress.style.width = `${completed * 100}%`;
+        function selectedColor(groupName) {
+            const checked = document.querySelector(`input[name="${groupName}"]:checked`);
+            return checked ? checked.value : colors[0].value;
         }
 
-        function renderQuestion() {
-            const item = questions[currentQuestion];
-            answered = false;
-            questionNumber.textContent = `QUESTION ${currentQuestion + 1} / ${questions.length}`;
-            questionElement.textContent = item.question;
-            feedbackElement.textContent = "";
-            nextButton.hidden = true;
-            answersElement.replaceChildren();
-
-            item.answers.forEach((answer, index) => {
-                const button = document.createElement("button");
-                button.className = "answer";
-                button.type = "button";
-                button.textContent = answer;
-                button.addEventListener("click", () => selectAnswer(index));
-                answersElement.appendChild(button);
+        function createReportButton(postId) {
+            if (!supabaseClient) {
+                return null;
+            }
+            const button = document.createElement("button");
+            button.className = "report-button";
+            button.type = "button";
+            button.textContent = "通報";
+            button.setAttribute("aria-label", "この投稿を担任・運営に報告");
+            button.addEventListener("click", async () => {
+                if (!window.confirm("この投稿を担任・運営に報告しますか？")) {
+                    return;
+                }
+                button.disabled = true;
+                try {
+                    const { data, error } = await supabaseClient.functions.invoke("submit-post", {
+                        body: { kind: "report", post_id: postId }
+                    });
+                    if (error || !data || !data.reported) {
+                        throw new Error(error && error.message ? error.message : "通報を送信できませんでした。");
+                    }
+                    window.alert("通報を運営に送りました。確認後、必要に応じて対応します。");
+                } catch (error) {
+                    window.alert(error.message || "通報を送信できませんでした。");
+                } finally {
+                    button.disabled = false;
+                }
             });
-
-            updateProgress();
+            return button;
         }
 
-        function selectAnswer(index) {
-            if (answered) {
+        function savedData() {
+            return { memories, letters };
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem(storageKey, JSON.stringify(savedData()));
+                if ("BroadcastChannel" in window) {
+                    const syncChannel = new BroadcastChannel(channel);
+                    syncChannel.postMessage(savedData());
+                    syncChannel.close();
+                }
+                return true;
+            } catch (error) {
+                storageError = "保存できませんでした。ブラウザーの保存設定を確認してください。";
+                return false;
+            }
+        }
+
+        function setStorageNotes() {
+            const note = document.getElementById("storage-note");
+            const timelineNote = document.getElementById("timeline-notice");
+            if (supabaseClient) {
+                note.textContent = "投稿はSupabaseに保存され、このサイトを開いている人に共有されます。ニックネームと投稿内容は公開されます。個人情報や、誰かを傷つける内容は書かないでください。";
+                timelineNote.textContent = "どんな気持ちも、あなたの大切な記憶です。投稿はクラスのみんなにリアルタイムで共有されます。個人情報は書かず、相手を傷つけない言葉を選んでください。";
+            } else if (remoteRequested) {
+                note.textContent = "Supabaseの接続が未完了です。設定を確認するまで投稿は送信できません。";
+                timelineNote.textContent = "Supabaseの接続が未完了です。投稿はまだ共有できません。";
+            } else {
+                note.textContent = "Supabase未設定のため、投稿はこのブラウザー内に保存されます。同じ端末の別タブとは同期しますが、別の端末の人とは共有されません。";
+                timelineNote.textContent = "どんな気持ちも、あなたの大切な記憶です。書きたくないことは書かなくて大丈夫。投稿はこのブラウザー内に保存されます。";
+            }
+        }
+
+        function loadData(data) {
+            if (!data || !Array.isArray(data.memories) || !Array.isArray(data.letters)) {
+                return false;
+            }
+            memories = data.memories.filter((item) =>
+                item && typeof item.text === "string" && typeof item.name === "string"
+                && typeof item.month === "string" && typeof item.color === "string"
+            );
+            letters = data.letters.filter((item) =>
+                item && typeof item.text === "string" && typeof item.name === "string"
+                && typeof item.color === "string"
+            );
+            return true;
+        }
+
+        function readSavedData() {
+            let raw;
+            try {
+                raw = localStorage.getItem(storageKey);
+            } catch (error) {
+                storageError = "ブラウザー内の保存データを読み込めませんでした。";
+                return;
+            }
+            if (!raw) {
+                return;
+            }
+            try {
+                const parsed = JSON.parse(raw);
+                if (!loadData(parsed)) {
+                    storageError = "保存データの形式を読み取れませんでした。";
+                }
+            } catch (error) {
+                storageError = "保存データを読み込めませんでした。";
+            }
+        }
+
+        function mapRemotePost(post) {
+            const common = {
+                id: post.id,
+                name: post.nickname,
+                text: post.body,
+                color: post.color
+            };
+            if (post.kind === "memory") {
+                return {
+                    ...common,
+                    month: post.month_key,
+                    event: post.event,
+                    createdAt: post.created_at
+                };
+            }
+            return { ...common, createdAt: post.created_at };
+        }
+
+        function addRemotePost(post) {
+            const mapped = mapRemotePost(post);
+            const collection = post.kind === "memory" ? memories : letters;
+            if (!collection.some((item) => item.id === mapped.id)) {
+                collection.push(mapped);
+                collection.sort((first, second) => first.createdAt.localeCompare(second.createdAt));
+                if (post.kind === "memory") {
+                    renderTimeline();
+                } else {
+                    renderLetters();
+                }
+            }
+        }
+
+        async function sendPost(post) {
+            if (remoteRequested && !supabaseClient) {
+                throw new Error(storageError || "Supabaseの接続設定を確認してください。");
+            }
+            if (supabaseClient) {
+                const { data, error } = await supabaseClient.functions.invoke("submit-post", {
+                    body: {
+                        kind: post.kind,
+                        nickname: post.name,
+                        month_key: post.month || null,
+                        event: post.event || "",
+                        body: post.text,
+                        color: post.color
+                    }
+                });
+                if (error) {
+                    throw new Error(error.message || "投稿を送信できませんでした。");
+                }
+                if (!data || !data.post) {
+                    throw new Error("投稿の保存結果を確認できませんでした。");
+                }
+                addRemotePost(data.post);
                 return;
             }
 
-            answered = true;
-            const item = questions[currentQuestion];
-            const buttons = answersElement.querySelectorAll("button");
-            buttons.forEach((button, buttonIndex) => {
-                button.disabled = true;
-                if (buttonIndex === item.correct) {
-                    button.classList.add("correct");
+            const target = post.kind === "memory" ? memories : letters;
+            const localPost = {
+                id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+                name: post.name,
+                month: post.month,
+                event: post.event,
+                text: post.text,
+                color: post.color
+            };
+            target.push(localPost);
+            if (!saveData()) {
+                target.pop();
+                throw new Error(storageError);
+            }
+            if (post.kind === "memory") {
+                renderTimeline();
+            } else {
+                renderLetters();
+            }
+        }
+
+        async function loadRemotePosts() {
+            const { data, error } = await supabaseClient
+                .from("posts")
+                .select("id, kind, nickname, month_key, event, body, color, created_at")
+                .order("created_at", { ascending: true });
+            if (error) {
+                throw new Error(error.message || "投稿を読み込めませんでした。");
+            }
+            data.forEach((post) => addRemotePost(post));
+        }
+
+        function subscribeToRemotePosts() {
+            supabaseClient
+                .channel("class-posts")
+                .on("postgres_changes", {
+                    event: "*",
+                    schema: "public",
+                    table: "posts"
+                }, (payload) => {
+                    if (payload.eventType === "DELETE") {
+                        const id = payload.old.id;
+                        memories = memories.filter((post) => post.id !== id);
+                        letters = letters.filter((post) => post.id !== id);
+                        renderTimeline();
+                        renderLetters();
+                    } else {
+                        addRemotePost(payload.new);
+                    }
+                })
+                .subscribe((status) => {
+                    if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+                        storageError = "リアルタイム更新に接続できません。ページを再読み込みしてください。";
+                        document.getElementById("memory-status").textContent = storageError;
+                    }
+                });
+        }
+
+        function makePromptCards() {
+            promptList.replaceChildren();
+            prompts.forEach((prompt) => {
+                const wrapper = document.createElement("div");
+                wrapper.className = "prompt";
+                const label = document.createElement("label");
+                label.className = "prompt-title";
+                label.htmlFor = prompt.id;
+                label.textContent = prompt.title;
+                const optional = document.createElement("span");
+                optional.textContent = "任意";
+                label.append(optional);
+                const textarea = document.createElement("textarea");
+                textarea.id = prompt.id;
+                textarea.name = prompt.id;
+                textarea.maxLength = 240;
+                textarea.placeholder = "書かない・パスする、も大丈夫。";
+                const picker = document.createElement("div");
+                picker.className = "color-picker";
+                picker.setAttribute("role", "radiogroup");
+                picker.setAttribute("aria-label", `${prompt.title}の色`);
+                picker.dataset.colorPicker = prompt.id;
+                wrapper.append(label, textarea, picker);
+                promptList.append(wrapper);
+                createColorPicker(picker, prompt.id, "");
+            });
+        }
+
+        function renderEvents(month) {
+            const list = document.createElement("div");
+            list.className = "event-list";
+            month.events.forEach(([date, title]) => {
+                const event = document.createElement("div");
+                event.className = "event";
+                const time = document.createElement("time");
+                time.textContent = date;
+                const name = document.createElement("span");
+                name.textContent = title;
+                event.append(time, name);
+                list.append(event);
+            });
+            return list;
+        }
+
+        function renderMemory(memory, index) {
+            const chip = document.createElement("article");
+            chip.className = "memory-chip";
+            chip.style.setProperty("--memory-color", memory.color);
+            chip.style.setProperty("--tilt", `${(index % 5 - 2) * 1.2}deg`);
+            const text = document.createElement("p");
+            text.textContent = escapeText(memory.text);
+            const author = document.createElement("small");
+            author.textContent = `${memory.name} · ${memory.event || "この時期のこと"}`;
+            chip.append(text, author);
+            const reportButton = createReportButton(memory.id);
+            if (reportButton) {
+                chip.append(reportButton);
+            }
+            return chip;
+        }
+
+        function renderTimeline() {
+            timelineElement.replaceChildren();
+            const gradientStops = months.map((month, index) => {
+                const monthMemories = memories.filter((memory) => memory.month === month.id);
+                const color = monthMemories.length
+                    ? monthMemories[monthMemories.length - 1].color
+                    : month.color;
+                return `${color} ${(index / (months.length - 1)) * 100}%`;
+            });
+            timelineElement.style.setProperty("--year-gradient", `linear-gradient(90deg, ${gradientStops.join(", ")})`);
+            months.forEach((month) => {
+                const card = document.createElement("article");
+                card.className = `month-card${month.id === selectedMonth ? " is-selected" : ""}`;
+                card.style.setProperty("--month-color", month.color);
+                card.dataset.month = month.id;
+
+                const select = document.createElement("button");
+                select.className = "month-select";
+                select.type = "button";
+                select.setAttribute("aria-label", `${month.label}を選ぶ`);
+                const label = document.createElement("strong");
+                label.textContent = month.label;
+                const choose = document.createElement("span");
+                choose.textContent = month.id === selectedMonth ? "選択中" : "ここを選ぶ →";
+                select.append(label, choose);
+                select.addEventListener("click", () => selectMonth(month.id));
+
+                const items = memories.filter((memory) => memory.month === month.id);
+                card.append(select, renderEvents(month));
+                if (items.length) {
+                    const stack = document.createElement("div");
+                    stack.className = "memory-stack";
+                    items.forEach((memory, index) => stack.append(renderMemory(memory, index)));
+                    card.append(stack);
+                } else {
+                    const empty = document.createElement("p");
+                    empty.className = "empty-month";
+                    empty.textContent = "まだ色のついた思い出はありません";
+                    card.append(empty);
+                }
+                const count = document.createElement("p");
+                count.className = "month-memory-count";
+                count.textContent = `${items.length} 件の思い出`;
+                card.append(count);
+                timelineElement.append(card);
+            });
+            updateEventOptions();
+        }
+
+        function updateEventOptions() {
+            const month = months.find((item) => item.id === selectedMonth);
+            document.getElementById("composer-month-label").textContent = `${month.label}の思い出を残します。`;
+            eventSelect.replaceChildren();
+            const freeOption = document.createElement("option");
+            freeOption.value = "";
+            freeOption.textContent = "月の中の好きなところ";
+            eventSelect.append(freeOption);
+            month.events.forEach(([date, title]) => {
+                const option = document.createElement("option");
+                option.value = title;
+                option.textContent = `${date} ${title}`;
+                eventSelect.append(option);
+            });
+        }
+
+        function selectMonth(monthId) {
+            selectedMonth = monthId;
+            renderTimeline();
+            document.getElementById("composer-heading").textContent = `${months.find((month) => month.id === monthId).label}に色を置く`;
+        }
+
+        function renderLetters() {
+            const wall = document.getElementById("letter-wall");
+            wall.replaceChildren();
+            if (!letters.length) {
+                const empty = document.createElement("p");
+                empty.className = "empty-wall";
+                empty.textContent = "最初のひとことを、ここに残してみよう。";
+                wall.append(empty);
+                return;
+            }
+            letters.forEach((letter, index) => {
+                const card = document.createElement("article");
+                card.className = "letter-card";
+                card.style.setProperty("--letter-color", letter.color);
+                card.style.setProperty("--tilt", `${(index % 5 - 2) * .8}deg`);
+                const text = document.createElement("p");
+                text.textContent = escapeText(letter.text);
+                const author = document.createElement("small");
+                author.textContent = letter.name;
+                card.append(text, author);
+                const reportButton = createReportButton(letter.id);
+                if (reportButton) {
+                    card.append(reportButton);
+                }
+                wall.append(card);
+            });
+        }
+
+        function updateCounters() {
+            document.getElementById("memory-count").textContent = String(document.getElementById("memory-text").value.length);
+            document.getElementById("letter-count").textContent = String(document.getElementById("letter-text").value.length);
+        }
+
+        function showMain() {
+            document.getElementById("welcome").hidden = true;
+            document.getElementById("main-content").hidden = false;
+            document.getElementById("letter-nickname").value = nickname;
+            renderTimeline();
+            renderLetters();
+            if (storageError) {
+                document.getElementById("memory-status").textContent = storageError;
+            }
+            document.getElementById("timeline-section").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function collectPromptMemories() {
+            const collected = [];
+            prompts.forEach((prompt) => {
+                const text = document.getElementById(prompt.id).value.trim();
+                if (text) {
+                    collected.push({
+                        kind: "memory",
+                        name: nickname,
+                        month: prompt.month,
+                        event: prompt.event,
+                        text,
+                        color: selectedColor(prompt.id)
+                    });
                 }
             });
-
-            if (index === item.correct) {
-                score += 1;
-                feedbackElement.textContent = `正解！ ${item.explanation}`;
-            } else {
-                buttons[index].classList.add("incorrect");
-                feedbackElement.textContent = `残念… ${item.explanation}`;
-            }
-
-            nextButton.textContent = currentQuestion === questions.length - 1
-                ? "結果を見る"
-                : "次の問題へ";
-            nextButton.hidden = false;
-            nextButton.focus();
+            return collected;
         }
 
-        function getRank() {
-            if (score === questions.length) {
-                return "卒業記念・完全制覇！";
-            }
-            if (score >= 6) {
-                return "思い出マスター";
-            }
-            if (score >= 4) {
-                return "いい感じの卒業生";
-            }
-            return "もう一度振り返ってみよう";
+        function announceStatus(element, message) {
+            element.textContent = message;
         }
 
-        function showResult() {
-            const previousBest = Number(localStorage.getItem("classof2026-best") || 0);
-            const best = Math.max(previousBest, score);
-            localStorage.setItem("classof2026-best", String(best));
-
-            scoreElement.textContent = `${score} / ${questions.length}`;
-            rankElement.textContent = getRank();
-            resultMessage.textContent = score === questions.length
-                ? "1年間の思い出、ばっちり覚えているね！"
-                : "この1年を振り返って、たくさんの思い出を大切にしてね。";
-            bestScoreElement.textContent = `自己ベスト：${best}問正解`;
-            progress.style.width = "100%";
-            showScreen(resultScreen);
+        function syncOtherTabs(data) {
+            if (loadData(data)) {
+                renderTimeline();
+                renderLetters();
+            }
         }
 
-        function startQuiz() {
-            currentQuestion = 0;
-            score = 0;
-            showScreen(quizScreen);
-            renderQuestion();
+        makePromptCards();
+        createColorPicker(document.querySelector('[data-color-picker="memory-color"]'), "memory-color", "");
+        createColorPicker(document.querySelector('[data-color-picker="letter-color"]'), "letter-color", "");
+        setStorageNotes();
+        if (supabaseClient) {
+            subscribeToRemotePosts();
+            remoteReady = loadRemotePosts()
+                .then(() => {
+                    renderTimeline();
+                    renderLetters();
+                })
+                .catch((error) => {
+                    storageError = `Supabaseから投稿を読み込めませんでした。${error.message}`;
+                });
+        } else if (!remoteRequested) {
+            readSavedData();
         }
 
-        document.getElementById("start-button").addEventListener("click", startQuiz);
-        document.getElementById("retry-button").addEventListener("click", startQuiz);
-        nextButton.addEventListener("click", () => {
-            currentQuestion += 1;
-            if (currentQuestion < questions.length) {
-                renderQuestion();
-            } else {
-                showResult();
+        welcomeForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const nameInput = document.getElementById("nickname");
+            if (!nameInput.reportValidity()) {
+                return;
+            }
+            nickname = nameInput.value.trim();
+            if (!nickname) {
+                nameInput.setCustomValidity("ニックネームを入力してください。");
+                nameInput.reportValidity();
+                nameInput.setCustomValidity("");
+                return;
+            }
+            const submitButton = welcomeForm.querySelector('button[type="submit"]');
+            submitButton.disabled = true;
+            await remoteReady;
+            const pendingPosts = collectPromptMemories();
+            let firstError = "";
+            for (const post of pendingPosts) {
+                try {
+                    await sendPost(post);
+                } catch (error) {
+                    firstError = error.message;
+                    break;
+                }
+            }
+            showMain();
+            if (firstError) {
+                document.getElementById("memory-status").textContent = firstError;
+            } else if (storageError) {
+                document.getElementById("memory-status").textContent = storageError;
             }
         });
+
+        memoryForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const text = document.getElementById("memory-text").value.trim();
+            if (!text) {
+                announceStatus(document.getElementById("memory-status"), "ひとこと入力するか、書かずに年表を見ていても大丈夫です。");
+                return;
+            }
+            const submitButton = memoryForm.querySelector('button[type="submit"]');
+            submitButton.disabled = true;
+            try {
+                await sendPost({
+                    kind: "memory",
+                    name: nickname,
+                    month: selectedMonth,
+                    event: eventSelect.value,
+                    text,
+                    color: selectedColor("memory-color")
+                });
+                document.getElementById("memory-text").value = "";
+                updateCounters();
+                announceStatus(
+                    document.getElementById("memory-status"),
+                    supabaseClient ? "思い出をみんなに共有しました。" : "思い出を年表に残しました。"
+                );
+            } catch (error) {
+                announceStatus(document.getElementById("memory-status"), error.message);
+            } finally {
+                submitButton.disabled = false;
+            }
+        });
+
+        letterForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const text = document.getElementById("letter-text").value.trim();
+            if (!text) {
+                announceStatus(document.getElementById("letter-status"), "ひとこと入力してから送ってください。");
+                return;
+            }
+            const submitButton = letterForm.querySelector('button[type="submit"]');
+            submitButton.disabled = true;
+            try {
+                await sendPost({
+                    kind: "letter",
+                    name: nickname,
+                    text,
+                    color: selectedColor("letter-color")
+                });
+                document.getElementById("letter-text").value = "";
+                updateCounters();
+                announceStatus(
+                    document.getElementById("letter-status"),
+                    supabaseClient ? "あなたの言葉をみんなに共有しました。" : "あなたの言葉が寄せ書きに加わりました。"
+                );
+            } catch (error) {
+                announceStatus(document.getElementById("letter-status"), error.message);
+            } finally {
+                submitButton.disabled = false;
+            }
+        });
+
+        document.getElementById("memory-text").addEventListener("input", updateCounters);
+        document.getElementById("letter-text").addEventListener("input", updateCounters);
+        document.getElementById("timeline-prev").addEventListener("click", () => {
+            timelineScroll.scrollBy({ left: -300, behavior: "smooth" });
+        });
+        document.getElementById("timeline-next").addEventListener("click", () => {
+            timelineScroll.scrollBy({ left: 300, behavior: "smooth" });
+        });
+        window.addEventListener("storage", (event) => {
+            if (event.key === storageKey && event.newValue) {
+                try {
+                    syncOtherTabs(JSON.parse(event.newValue));
+                } catch (error) {
+                    storageError = "別のタブの保存データを読み込めませんでした。";
+                }
+            }
+        });
+        if ("BroadcastChannel" in window) {
+            const syncChannel = new BroadcastChannel(channel);
+            syncChannel.addEventListener("message", (event) => syncOtherTabs(event.data));
+        }
     </script>
 </body>
 </html>
