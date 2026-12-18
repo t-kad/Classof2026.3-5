@@ -33,6 +33,49 @@ create table if not exists public.posts (
     )
 );
 
+alter table public.posts
+    add column if not exists timeline_date date,
+    add column if not exists image_path text;
+
+update public.posts
+set timeline_date = case
+    when month_key = '2027-03' then date '2027-03-05'
+    else make_date(split_part(month_key, '-', 1)::integer, split_part(month_key, '-', 2)::integer, 15)
+end
+where kind = 'memory'
+  and timeline_date is null;
+
+do $$
+begin
+    if not exists (
+        select 1
+        from pg_constraint
+        where conrelid = 'public.posts'::regclass
+          and conname = 'posts_timeline_image_check'
+    ) then
+        alter table public.posts
+            add constraint posts_timeline_image_check check (
+                (
+                    kind = 'memory'
+                    and (
+                        timeline_date is null
+                        or (
+                            timeline_date between date '2026-04-06' and date '2027-03-05'
+                            and month_key = to_char(timeline_date, 'YYYY-MM')
+                        )
+                    )
+                    and (image_path is null or image_path ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.webp$')
+                )
+                or (
+                    kind = 'letter'
+                    and timeline_date is null
+                    and image_path is null
+                )
+            );
+    end if;
+end;
+$$;
+
 create index if not exists posts_created_at_idx
     on public.posts (created_at);
 
@@ -61,6 +104,20 @@ create index if not exists post_reports_created_at_idx
 alter table public.post_reports enable row level security;
 revoke all on public.post_reports from anon, authenticated;
 grant select, insert, delete on public.post_reports to service_role;
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values (
+    'memory-photos',
+    'memory-photos',
+    true,
+    5242880,
+    array['image/webp']::text[]
+)
+on conflict (id) do update
+set
+    public = excluded.public,
+    file_size_limit = excluded.file_size_limit,
+    allowed_mime_types = excluded.allowed_mime_types;
 
 create schema if not exists private;
 revoke all on schema private from public, anon, authenticated;

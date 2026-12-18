@@ -13,6 +13,7 @@ type PostInput = {
     kind?: unknown;
     nickname?: unknown;
     month_key?: unknown;
+    timeline_date?: unknown;
     event?: unknown;
     body?: unknown;
     color?: unknown;
@@ -37,6 +38,36 @@ function isNonEmptyText(value: unknown, maxLength: number): value is string {
         && value === value.trim()
         && value.length > 0
         && value.length <= maxLength;
+}
+
+function isTimelineDate(value: unknown): value is string {
+    if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+        return false;
+    }
+    const date = new Date(`${value}T00:00:00Z`);
+    return !Number.isNaN(date.getTime())
+        && date.toISOString().slice(0, 10) === value
+        && value >= "2026-04-06"
+        && value <= "2027-03-05";
+}
+
+function legacyDateForMonth(monthKey: unknown): string | null {
+    if (typeof monthKey !== "string" || !allowedMonths.has(monthKey)) {
+        return null;
+    }
+    return monthKey === "2027-03" ? "2027-03-05" : `${monthKey}-15`;
+}
+
+function isWebp(bytes: Uint8Array): boolean {
+    return bytes.length >= 12
+        && bytes[0] === 0x52
+        && bytes[1] === 0x49
+        && bytes[2] === 0x46
+        && bytes[3] === 0x46
+        && bytes[8] === 0x57
+        && bytes[9] === 0x45
+        && bytes[10] === 0x42
+        && bytes[11] === 0x50;
 }
 
 async function hashFingerprint(secret: string, address: string): Promise<string> {
@@ -93,12 +124,37 @@ Deno.serve(async (request) => {
     }
 
     let input: PostInput;
+    let imageFile: File | null = null;
     try {
-        const rawBody = await request.text();
-        if (rawBody.length > 4096) {
+        const contentLength = Number(request.headers.get("content-length") ?? 0);
+        if (contentLength > 5 * 1024 * 1024 + 65536) {
             return jsonResponse({ error: "投稿データが大きすぎます。" }, 413, origin);
         }
-        input = JSON.parse(rawBody) as PostInput;
+        if (request.headers.get("content-type")?.startsWith("multipart/form-data")) {
+            const form = await request.formData();
+            const candidate = form.get("image");
+            if (candidate !== null) {
+                if (!(candidate instanceof File)) {
+                    return jsonResponse({ error: "写真を読み取れませんでした。" }, 400, origin);
+                }
+                imageFile = candidate;
+            }
+            input = {
+                kind: form.get("kind"),
+                nickname: form.get("nickname"),
+                month_key: form.get("month_key"),
+                timeline_date: form.get("timeline_date"),
+                event: form.get("event"),
+                body: form.get("body"),
+                color: form.get("color")
+            };
+        } else {
+            const rawBody = await request.text();
+            if (rawBody.length > 4096) {
+                return jsonResponse({ error: "投稿データが大きすぎます。" }, 413, origin);
+            }
+            input = JSON.parse(rawBody) as PostInput;
+        }
     } catch {
         return jsonResponse({ error: "投稿データを読み取れませんでした。" }, 400, origin);
     }
@@ -106,12 +162,16 @@ Deno.serve(async (request) => {
     let validatedPostId: string | null = null;
     let validatedKind: "memory" | "letter" | null = null;
     let validatedMonthKey: string | null = null;
+    let validatedDate: string | null = null;
     let nickname = "";
     let body = "";
     let event = "";
     let color = "";
 
     if (input.kind === "report") {
+        if (imageFile) {
+            return jsonResponse({ error: "通報に写真は添付できません。" }, 400, origin);
+        }
         if (typeof input.post_id !== "string"
             || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(input.post_id)) {
             return jsonResponse({ error: "通報する投稿を確認できませんでした。" }, 400, origin);
@@ -134,13 +194,23 @@ Deno.serve(async (request) => {
         }
 
         if (input.kind === "memory") {
-            if (typeof input.month_key !== "string" || !allowedMonths.has(input.month_key)) {
-                return jsonResponse({ error: "月を選び直してください。" }, 400, origin);
+            const date = isTimelineDate(input.timeline_date)
+                ? input.timeline_date
+                : legacyDateForMonth(input.month_key);
+            if (!date) {
+                return jsonResponse({ error: "年表の日付を選び直してください。" }, 400, origin);
+            }
+            if (imageFile && (imageFile.type !== "image/webp" || imageFile.size <= 0 || imageFile.size > 5 * 1024 * 1024)) {
+                return jsonResponse({ error: "写真はWebP形式で5MB以下にしてください。" }, 400, origin);
             }
             validatedKind = "memory";
-            validatedMonthKey = input.month_key;
+            validatedDate = date;
+            validatedMonthKey = date.slice(0, 7);
         } else if (input.kind === "letter") {
-            if (input.month_key !== null || event !== "") {
+            if (input.month_key !== null
+                || (input.timeline_date !== null && input.timeline_date !== undefined)
+                || event !== ""
+                || imageFile) {
                 return jsonResponse({ error: "投稿内容を確認してください。" }, 400, origin);
             }
             validatedKind = "letter";
@@ -198,21 +268,51 @@ Deno.serve(async (request) => {
         return jsonResponse({ error: "投稿の種類を確認してください。" }, 400, origin);
     }
 
+    let imagePath: string | null = null;
+    if (imageFile) {
+        const imageBytes = new Uint8Array(await imageFile.arrayBuffer());
+        if (!isWebp(imageBytes)) {
+            return jsonResponse({ error: "WebP形式の写真を選んでください。" }, 400, origin);
+        }
+        imagePath = `${crypto.randomUUID()}.webp`;
+        const { error: uploadError } = await client.storage
+            .from("memory-photos")
+            .upload(imagePath, imageFile, {
+                cacheControl: "31536000",
+                contentType: "image/webp",
+                upsert: false
+            });
+        if (uploadError) {
+            console.error("Memory photo upload failed:", uploadError.message);
+            return jsonResponse({ error: "写真を保存できませんでした。時間をおいて再度お試しください。" }, 503, origin);
+        }
+    }
+
     const { data: post, error: insertError } = await client
         .from("posts")
         .insert({
             kind: validatedKind,
             nickname,
             month_key: validatedMonthKey,
+            timeline_date: validatedDate,
             event,
             body,
-            color
+            color,
+            image_path: imagePath
         })
-        .select("id, kind, nickname, month_key, event, body, color, created_at")
+        .select("id, kind, nickname, month_key, timeline_date, event, body, color, image_path, created_at")
         .single();
 
     if (insertError) {
         console.error("Post insert failed:", insertError.message);
+        if (imagePath) {
+            const { error: cleanupError } = await client.storage
+                .from("memory-photos")
+                .remove([imagePath]);
+            if (cleanupError) {
+                console.error("Uploaded photo cleanup failed:", cleanupError.message);
+            }
+        }
         return jsonResponse({ error: "投稿を保存できませんでした。時間をおいて再度お試しください。" }, 503, origin);
     }
 

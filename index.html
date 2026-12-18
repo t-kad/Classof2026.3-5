@@ -414,29 +414,105 @@
             box-shadow: 0 0 0 2px var(--month-color), 0 10px 26px rgb(23 45 58 / 8%);
         }
 
-        .month-select {
+        .month-heading {
             display: flex;
             width: 100%;
             align-items: baseline;
             justify-content: space-between;
             gap: 8px;
             padding: 0 0 11px;
-            border: 0;
             border-bottom: 1px solid var(--line);
             color: var(--ink);
-            background: transparent;
             text-align: left;
         }
 
-        .month-select strong {
+        .month-heading strong {
             font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
             font-size: 1.4rem;
             font-weight: 500;
         }
 
-        .month-select span {
+        .month-heading span {
             color: var(--muted);
             font-size: .76rem;
+        }
+
+        .month-date-track {
+            position: relative;
+            margin: 4px 0 13px;
+        }
+
+        .month-date-range {
+            position: relative;
+            z-index: 1;
+            display: block;
+            width: 100%;
+            height: 24px;
+            margin: 0;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .month-date-range::-webkit-slider-runnable-track {
+            height: 4px;
+            border-radius: 99px;
+            background: linear-gradient(90deg, #dfe5df, var(--month-color));
+        }
+
+        .month-date-range::-moz-range-track {
+            height: 4px;
+            border-radius: 99px;
+            background: linear-gradient(90deg, #dfe5df, var(--month-color));
+        }
+
+        .month-date-range::-webkit-slider-thumb {
+            width: 16px;
+            height: 16px;
+            margin-top: -6px;
+            appearance: none;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            background: var(--month-color);
+            box-shadow: 0 0 0 1px var(--ink);
+        }
+
+        .month-date-range::-moz-range-thumb {
+            width: 12px;
+            height: 12px;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            background: var(--month-color);
+            box-shadow: 0 0 0 1px var(--ink);
+        }
+
+        .month-date-markers {
+            position: absolute;
+            z-index: 2;
+            top: 50%;
+            right: 7px;
+            left: 7px;
+            height: 6px;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        .month-date-marker {
+            position: absolute;
+            top: 0;
+            width: 6px;
+            height: 6px;
+            border: 1px solid #fff;
+            border-radius: 50%;
+            background: var(--marker-color);
+            box-shadow: 0 0 0 1px rgb(23 45 58 / 30%);
+            transform: translateX(-50%);
+        }
+
+        .month-date-hint {
+            margin: -6px 0 12px;
+            color: var(--muted);
+            font-size: .7rem;
         }
 
         .event-list {
@@ -498,12 +574,54 @@
             white-space: pre-wrap;
         }
 
+        .memory-photo {
+            display: block;
+            width: min(100%, 240px);
+            max-height: 190px;
+            margin: 0 0 7px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
         .memory-chip small {
             display: block;
             margin-top: 4px;
             color: #45555a;
             font-size: .69rem;
             text-align: right;
+        }
+
+        .photo-field {
+            margin-top: 16px;
+        }
+
+        .photo-field input[type="file"] {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #d9e0dc;
+            border-radius: 11px;
+            background: #fff;
+        }
+
+        .photo-preview {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .photo-preview img {
+            width: 140px;
+            max-height: 100px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .photo-preview .secondary {
+            min-height: 40px;
+            padding: 7px 13px;
+            font-size: .82rem;
         }
 
         .report-button {
@@ -752,11 +870,11 @@
                 <div class="section-heading">
                     <p class="eyebrow">APRIL 2026 — MARCH 2027</p>
                     <h2 id="timeline-heading">みんなでたどる、12か月。</h2>
-                    <p>横にスクロールして一年を旅しよう。月を選ぶと、その頃の気持ちを書き残せます。出来事がない時期の思い出も歓迎です。</p>
+                    <p>横にスクロールして一年を旅しよう。月ごとの目盛をタップして、その頃の気持ちを書き残せます。出来事がない日の思い出も歓迎です。</p>
                 </div>
                 <p class="notice" id="timeline-notice">どんな気持ちも、あなたの大切な記憶です。書きたくないことは書かなくて大丈夫。</p>
                 <div class="timeline-controls">
-                    <p>月を選んで、思い出を置いてみよう</p>
+                    <p>目盛をタップして、思い出を置く日を選ぼう</p>
                     <div class="scroll-buttons">
                         <button type="button" id="timeline-prev" aria-label="前の月へ">←</button>
                         <button type="button" id="timeline-next" aria-label="次の月へ">→</button>
@@ -767,17 +885,21 @@
                 </div>
                 <form class="composer" id="memory-form">
                     <h3 id="composer-heading">この時期のことを残す</h3>
-                    <p id="composer-month-label">年表から月を選んでください。</p>
-                    <div class="composer-fields">
-                        <div class="field">
-                            <label class="field-label" for="event-select">どのあたりの思い出？</label>
-                            <select id="event-select" name="event"></select>
+                    <p id="composer-date-label">年表の目盛をタップして日付を選んでください。</p>
+                    <div class="field">
+                        <label class="field-label" for="memory-text">思い出・気持ち</label>
+                        <textarea id="memory-text" name="memory" maxlength="240" placeholder="この日の気持ちや、思い出をひとこと。"></textarea>
+                        <p class="counter"><span id="memory-count">0</span> / 240</p>
+                    </div>
+                    <div class="field photo-field">
+                        <label class="field-label" for="memory-image">写真（任意）</label>
+                        <input id="memory-image" name="image" type="file" accept="image/jpeg,image/png,image/webp">
+                        <p class="hint">JPEG・PNG・WebP、元画像5MBまで。公開用のWebP画像に変換して位置情報などのメタデータを除きます。写真は公開されるため、人が写っている場合は本人の同意を得てください。</p>
+                        <div class="photo-preview" id="memory-image-preview" hidden>
+                            <img id="memory-image-preview-img" alt="投稿する写真のプレビュー">
+                            <button class="secondary" type="button" id="remove-memory-image">写真を外す</button>
                         </div>
-                        <div class="field">
-                            <label class="field-label" for="memory-text">思い出・気持ち</label>
-                            <textarea id="memory-text" name="memory" maxlength="240" placeholder="ひとことでも、書かなくても大丈夫です。"></textarea>
-                            <p class="counter"><span id="memory-count">0</span> / 240</p>
-                        </div>
+                        <p class="status" id="memory-image-status" aria-live="polite"></p>
                     </div>
                     <span class="field-label">今の気持ちに近い色</span>
                     <div class="color-picker" role="radiogroup" aria-label="思い出の色" data-color-picker="memory-color"></div>
@@ -878,17 +1000,19 @@
             { name: "白", value: "#f1efe8" }
         ];
         const prompts = [
-            { id: "welcome-class", month: "2026-04", event: "始業式・クラス発表", title: "始業式・クラス発表の日、どんな気持ちだった？" },
-            { id: "welcome-sports", month: "2026-04", event: "球技大会", title: "球技大会の思い出や気持ちは？" },
-            { id: "welcome-festival", month: "2026-09", event: "鴻陵祭・中後夜祭", title: "鴻陵祭の思い出や気持ちは？" }
+            { id: "welcome-class", date: "2026-04-06", event: "始業式・クラス発表", title: "始業式・クラス発表の日、どんな気持ちだった？" },
+            { id: "welcome-sports", date: "2026-04-28", event: "球技大会", title: "球技大会の思い出や気持ちは？" },
+            { id: "welcome-festival", date: "2026-09-05", event: "鴻陵祭・中後夜祭", title: "鴻陵祭の思い出や気持ちは？" }
         ];
         const storageKey = "classof2026-memories-v1";
         const channel = "classof2026-memories";
         const palette = colors.map((color) => color.value);
         let nickname = "";
-        let selectedMonth = months[0].id;
+        let selectedDate = "2026-04-06";
         let memories = [];
         let letters = [];
+        let selectedMemoryImage = null;
+        let memoryImagePreviewUrl = "";
         let storageError = "";
         let remoteReady = Promise.resolve();
         let supabaseClient = null;
@@ -908,10 +1032,98 @@
         const promptList = document.getElementById("prompt-list");
         const timelineElement = document.getElementById("timeline");
         const timelineScroll = document.getElementById("timeline-scroll");
-        const eventSelect = document.getElementById("event-select");
         const welcomeForm = document.getElementById("welcome-form");
         const memoryForm = document.getElementById("memory-form");
         const letterForm = document.getElementById("letter-form");
+        const memoryImageInput = document.getElementById("memory-image");
+
+        function isTimelineDate(value) {
+            if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+                return false;
+            }
+            const date = new Date(`${value}T00:00:00Z`);
+            return !Number.isNaN(date.getTime())
+                && date.toISOString().slice(0, 10) === value
+                && value >= "2026-04-06"
+                && value <= "2027-03-05";
+        }
+
+        function formatTimelineDate(value) {
+            const [year, month, day] = value.split("-").map(Number);
+            return `${year}年${month}月${day}日`;
+        }
+
+        function monthDateRange(monthId) {
+            const [year, month] = monthId.split("-").map(Number);
+            const lastDay = new Date(Date.UTC(year, month, 0)).getUTCDate();
+            return {
+                firstDay: monthId === "2026-04" ? 6 : 1,
+                lastDay: monthId === "2027-03" ? 5 : lastDay
+            };
+        }
+
+        function defaultDateForMonth(monthId) {
+            const { firstDay, lastDay } = monthDateRange(monthId);
+            const day = Math.floor((firstDay + lastDay) / 2);
+            return `${monthId}-${String(day).padStart(2, "0")}`;
+        }
+
+        function updateSelectedDate(date) {
+            selectedDate = date;
+            document.getElementById("composer-date-label").textContent =
+                `${formatTimelineDate(date)}ごろの思い出を残します。`;
+            document.getElementById("composer-heading").textContent =
+                `${formatTimelineDate(date)}に色を置く`;
+            document.querySelectorAll(".month-card").forEach((card) => {
+                card.classList.toggle("is-selected", card.dataset.month === date.slice(0, 7));
+            });
+        }
+
+        function clearMemoryImage() {
+            if (memoryImagePreviewUrl) {
+                URL.revokeObjectURL(memoryImagePreviewUrl);
+            }
+            memoryImagePreviewUrl = "";
+            selectedMemoryImage = null;
+            memoryImageInput.value = "";
+            document.getElementById("memory-image-preview").hidden = true;
+            document.getElementById("memory-image-preview-img").removeAttribute("src");
+        }
+
+        async function optimizeMemoryImage(file) {
+            if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+                throw new Error("JPEG、PNG、WebPの写真を選んでください。");
+            }
+            if (file.size > 5 * 1024 * 1024) {
+                throw new Error("選べる写真は5MBまでです。");
+            }
+            if (!window.createImageBitmap) {
+                throw new Error("このブラウザーでは写真を準備できません。別のブラウザーをお試しください。");
+            }
+
+            const bitmap = await createImageBitmap(file);
+            try {
+                const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
+                const canvas = document.createElement("canvas");
+                canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+                canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+                const context = canvas.getContext("2d");
+                if (!context) {
+                    throw new Error("写真を処理できませんでした。");
+                }
+                context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+                const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/webp", 0.82));
+                if (!blob || blob.type !== "image/webp") {
+                    throw new Error("写真をWebP形式に変換できませんでした。");
+                }
+                if (blob.size > 5 * 1024 * 1024) {
+                    throw new Error("変換後の写真が5MBを超えています。別の写真を選んでください。");
+                }
+                return new File([blob], "memory.webp", { type: "image/webp" });
+            } finally {
+                bitmap.close();
+            }
+        }
 
         function escapeText(value) {
             return String(value);
@@ -993,9 +1205,13 @@
         function setStorageNotes() {
             const note = document.getElementById("storage-note");
             const timelineNote = document.getElementById("timeline-notice");
+            memoryImageInput.disabled = !supabaseClient;
+            document.getElementById("memory-image-status").textContent = supabaseClient
+                ? ""
+                : "写真の共有にはSupabaseへの接続が必要です。";
             if (supabaseClient) {
-                note.textContent = "投稿はSupabaseに保存され、このサイトを開いている人に共有されます。ニックネームと投稿内容は公開されます。個人情報や、誰かを傷つける内容は書かないでください。";
-                timelineNote.textContent = "どんな気持ちも、あなたの大切な記憶です。投稿はクラスのみんなにリアルタイムで共有されます。個人情報は書かず、相手を傷つけない言葉を選んでください。";
+                note.textContent = "投稿と写真は公開され、このサイトを開ける人に共有されます。写真に人が写っている場合は本人の同意を得てください。";
+                timelineNote.textContent = "どんな気持ちも、あなたの大切な記憶です。投稿はクラスのみんなにリアルタイムで共有されます。個人情報は書かず、写真は写っている人の同意を得てから投稿してください。";
             } else if (remoteRequested) {
                 note.textContent = "Supabaseの接続が未完了です。設定を確認するまで投稿は送信できません。";
                 timelineNote.textContent = "Supabaseの接続が未完了です。投稿はまだ共有できません。";
@@ -1011,8 +1227,13 @@
             }
             memories = data.memories.filter((item) =>
                 item && typeof item.text === "string" && typeof item.name === "string"
-                && typeof item.month === "string" && typeof item.color === "string"
-            );
+                && typeof item.color === "string"
+                && (isTimelineDate(item.date) || months.some((month) => month.id === item.month))
+            ).map((item) => ({
+                ...item,
+                date: isTimelineDate(item.date) ? item.date : defaultDateForMonth(item.month),
+                imagePath: typeof item.imagePath === "string" ? item.imagePath : null
+            }));
             letters = data.letters.filter((item) =>
                 item && typeof item.text === "string" && typeof item.name === "string"
                 && typeof item.color === "string"
@@ -1051,7 +1272,10 @@
             if (post.kind === "memory") {
                 return {
                     ...common,
-                    month: post.month_key,
+                    date: isTimelineDate(post.timeline_date)
+                        ? post.timeline_date
+                        : defaultDateForMonth(post.month_key),
+                    imagePath: post.image_path || null,
                     event: post.event,
                     createdAt: post.created_at
                 };
@@ -1064,7 +1288,10 @@
             const collection = post.kind === "memory" ? memories : letters;
             if (!collection.some((item) => item.id === mapped.id)) {
                 collection.push(mapped);
-                collection.sort((first, second) => first.createdAt.localeCompare(second.createdAt));
+                collection.sort((first, second) =>
+                    (first.date || first.createdAt).localeCompare(second.date || second.createdAt)
+                    || (first.createdAt || "").localeCompare(second.createdAt || "")
+                );
                 if (post.kind === "memory") {
                     renderTimeline();
                 } else {
@@ -1078,31 +1305,66 @@
                 throw new Error(storageError || "Supabaseの接続設定を確認してください。");
             }
             if (supabaseClient) {
-                const { data, error } = await supabaseClient.functions.invoke("submit-post", {
-                    body: {
-                        kind: post.kind,
-                        nickname: post.name,
-                        month_key: post.month || null,
-                        event: post.event || "",
-                        body: post.text,
-                        color: post.color
-                    }
-                });
-                if (error) {
-                    throw new Error(error.message || "投稿を送信できませんでした。");
+                if (post.image && post.kind !== "memory") {
+                    throw new Error("写真は思い出の投稿に添付できます。");
                 }
-                if (!data || !data.post) {
+                const payload = {
+                    kind: post.kind,
+                    nickname: post.name,
+                    month_key: post.date ? post.date.slice(0, 7) : null,
+                    timeline_date: post.date || null,
+                    event: post.event || "",
+                    body: post.text,
+                    color: post.color
+                };
+                let result;
+                if (post.image) {
+                    const formData = new FormData();
+                    Object.entries(payload).forEach(([key, value]) => {
+                        formData.append(key, value === null ? "" : String(value));
+                    });
+                    formData.append("image", post.image, "memory.webp");
+                    const response = await fetch(
+                        `${supabaseSettings.url.replace(/\/$/, "")}/functions/v1/submit-post`,
+                        {
+                            method: "POST",
+                            headers: { apikey: supabaseSettings.anonKey },
+                            body: formData
+                        }
+                    );
+                    try {
+                        result = await response.json();
+                    } catch (parseError) {
+                        throw new Error("投稿の応答を読み取れませんでした。");
+                    }
+                    if (!response.ok) {
+                        throw new Error(result.error || "写真を含む投稿を送信できませんでした。");
+                    }
+                } else {
+                    const { data, error } = await supabaseClient.functions.invoke("submit-post", {
+                        body: payload
+                    });
+                    if (error) {
+                        throw new Error(error.message || "投稿を送信できませんでした。");
+                    }
+                    result = data;
+                }
+                if (!result || !result.post) {
                     throw new Error("投稿の保存結果を確認できませんでした。");
                 }
-                addRemotePost(data.post);
+                addRemotePost(result.post);
                 return;
             }
 
+            if (post.image) {
+                throw new Error("写真の共有にはSupabaseへの接続が必要です。");
+            }
             const target = post.kind === "memory" ? memories : letters;
             const localPost = {
                 id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
                 name: post.name,
-                month: post.month,
+                date: post.date,
+                month: post.date.slice(0, 7),
                 event: post.event,
                 text: post.text,
                 color: post.color
@@ -1122,7 +1384,7 @@
         async function loadRemotePosts() {
             const { data, error } = await supabaseClient
                 .from("posts")
-                .select("id, kind, nickname, month_key, event, body, color, created_at")
+                .select("id, kind, nickname, month_key, timeline_date, event, body, color, image_path, created_at")
                 .order("created_at", { ascending: true });
             if (error) {
                 throw new Error(error.message || "投稿を読み込めませんでした。");
@@ -1205,10 +1467,21 @@
             chip.className = "memory-chip";
             chip.style.setProperty("--memory-color", memory.color);
             chip.style.setProperty("--tilt", `${(index % 5 - 2) * 1.2}deg`);
+            if (memory.imagePath && supabaseClient) {
+                const photo = document.createElement("img");
+                photo.className = "memory-photo";
+                photo.loading = "lazy";
+                photo.alt = `${memory.name}さんが投稿した思い出の写真`;
+                photo.src = supabaseClient.storage
+                    .from("memory-photos")
+                    .getPublicUrl(memory.imagePath).data.publicUrl;
+                chip.append(photo);
+            }
             const text = document.createElement("p");
             text.textContent = escapeText(memory.text);
             const author = document.createElement("small");
-            author.textContent = `${memory.name} · ${memory.event || "この時期のこと"}`;
+            const dateLabel = isTimelineDate(memory.date) ? formatTimelineDate(memory.date) : "日付不明";
+            author.textContent = `${memory.name} · ${dateLabel}${memory.event ? ` · ${memory.event}` : ""}`;
             chip.append(text, author);
             const reportButton = createReportButton(memory.id);
             if (reportButton) {
@@ -1220,7 +1493,7 @@
         function renderTimeline() {
             timelineElement.replaceChildren();
             const gradientStops = months.map((month, index) => {
-                const monthMemories = memories.filter((memory) => memory.month === month.id);
+                const monthMemories = memories.filter((memory) => memory.date?.slice(0, 7) === month.id);
                 const color = monthMemories.length
                     ? monthMemories[monthMemories.length - 1].color
                     : month.color;
@@ -1229,27 +1502,60 @@
             timelineElement.style.setProperty("--year-gradient", `linear-gradient(90deg, ${gradientStops.join(", ")})`);
             months.forEach((month) => {
                 const card = document.createElement("article");
-                card.className = `month-card${month.id === selectedMonth ? " is-selected" : ""}`;
+                card.className = `month-card${month.id === selectedDate.slice(0, 7) ? " is-selected" : ""}`;
                 card.style.setProperty("--month-color", month.color);
                 card.dataset.month = month.id;
 
-                const select = document.createElement("button");
-                select.className = "month-select";
-                select.type = "button";
-                select.setAttribute("aria-label", `${month.label}を選ぶ`);
+                const heading = document.createElement("div");
+                heading.className = "month-heading";
                 const label = document.createElement("strong");
                 label.textContent = month.label;
-                const choose = document.createElement("span");
-                choose.textContent = month.id === selectedMonth ? "選択中" : "ここを選ぶ →";
-                select.append(label, choose);
-                select.addEventListener("click", () => selectMonth(month.id));
+                const range = monthDateRange(month.id);
+                const monthItems = memories
+                    .filter((memory) => memory.date?.slice(0, 7) === month.id)
+                    .sort((first, second) =>
+                        first.date.localeCompare(second.date)
+                        || (first.createdAt || "").localeCompare(second.createdAt || "")
+                    );
+                const monthCount = document.createElement("span");
+                monthCount.textContent = `${monthItems.length} 件`;
+                heading.append(label, monthCount);
 
-                const items = memories.filter((memory) => memory.month === month.id);
-                card.append(select, renderEvents(month));
-                if (items.length) {
+                const track = document.createElement("div");
+                track.className = "month-date-track";
+                const markers = document.createElement("div");
+                markers.className = "month-date-markers";
+                markers.setAttribute("aria-hidden", "true");
+                monthItems.forEach((memory) => {
+                    const day = Number(memory.date.slice(-2));
+                    const marker = document.createElement("span");
+                    marker.className = "month-date-marker";
+                    marker.style.left = `${((day - range.firstDay) / Math.max(1, range.lastDay - range.firstDay)) * 100}%`;
+                    marker.style.setProperty("--marker-color", memory.color);
+                    markers.append(marker);
+                });
+                const dateRange = document.createElement("input");
+                dateRange.className = "month-date-range";
+                dateRange.type = "range";
+                dateRange.min = String(range.firstDay);
+                dateRange.max = String(range.lastDay);
+                dateRange.value = month.id === selectedDate.slice(0, 7)
+                    ? String(Number(selectedDate.slice(-2)))
+                    : String(Number(defaultDateForMonth(month.id).slice(-2)));
+                dateRange.setAttribute("aria-label", `${month.label}の目盛から思い出の日を選ぶ`);
+                dateRange.addEventListener("input", () => {
+                    updateSelectedDate(`${month.id}-${String(Number(dateRange.value)).padStart(2, "0")}`);
+                });
+                track.append(markers, dateRange);
+                const rangeHint = document.createElement("p");
+                rangeHint.className = "month-date-hint";
+                rangeHint.textContent = `${range.firstDay}日 〜 ${range.lastDay}日 · 目盛をタップして日付を選択`;
+
+                card.append(heading, track, rangeHint, renderEvents(month));
+                if (monthItems.length) {
                     const stack = document.createElement("div");
                     stack.className = "memory-stack";
-                    items.forEach((memory, index) => stack.append(renderMemory(memory, index)));
+                    monthItems.forEach((memory, index) => stack.append(renderMemory(memory, index)));
                     card.append(stack);
                 } else {
                     const empty = document.createElement("p");
@@ -1259,33 +1565,11 @@
                 }
                 const count = document.createElement("p");
                 count.className = "month-memory-count";
-                count.textContent = `${items.length} 件の思い出`;
+                count.textContent = `${monthItems.length} 件の思い出`;
                 card.append(count);
                 timelineElement.append(card);
             });
-            updateEventOptions();
-        }
-
-        function updateEventOptions() {
-            const month = months.find((item) => item.id === selectedMonth);
-            document.getElementById("composer-month-label").textContent = `${month.label}の思い出を残します。`;
-            eventSelect.replaceChildren();
-            const freeOption = document.createElement("option");
-            freeOption.value = "";
-            freeOption.textContent = "月の中の好きなところ";
-            eventSelect.append(freeOption);
-            month.events.forEach(([date, title]) => {
-                const option = document.createElement("option");
-                option.value = title;
-                option.textContent = `${date} ${title}`;
-                eventSelect.append(option);
-            });
-        }
-
-        function selectMonth(monthId) {
-            selectedMonth = monthId;
-            renderTimeline();
-            document.getElementById("composer-heading").textContent = `${months.find((month) => month.id === monthId).label}に色を置く`;
+            updateSelectedDate(selectedDate);
         }
 
         function renderLetters() {
@@ -1341,7 +1625,7 @@
                     collected.push({
                         kind: "memory",
                         name: nickname,
-                        month: prompt.month,
+                        date: prompt.date,
                         event: prompt.event,
                         text,
                         color: selectedColor(prompt.id)
@@ -1366,6 +1650,36 @@
         createColorPicker(document.querySelector('[data-color-picker="memory-color"]'), "memory-color", "");
         createColorPicker(document.querySelector('[data-color-picker="letter-color"]'), "letter-color", "");
         setStorageNotes();
+        memoryImageInput.addEventListener("change", async () => {
+            const file = memoryImageInput.files && memoryImageInput.files[0];
+            const status = document.getElementById("memory-image-status");
+            const removeButton = document.getElementById("remove-memory-image");
+            if (!file) {
+                return;
+            }
+            status.textContent = "写真を公開用に整えています…";
+            memoryImageInput.disabled = true;
+            removeButton.disabled = true;
+            try {
+                const optimized = await optimizeMemoryImage(file);
+                clearMemoryImage();
+                selectedMemoryImage = optimized;
+                memoryImagePreviewUrl = URL.createObjectURL(optimized);
+                document.getElementById("memory-image-preview-img").src = memoryImagePreviewUrl;
+                document.getElementById("memory-image-preview").hidden = false;
+                status.textContent = "写真を添付しました。投稿時に位置情報などの画像メタデータを除いて保存します。";
+            } catch (error) {
+                clearMemoryImage();
+                status.textContent = error.message || "写真を読み込めませんでした。";
+            } finally {
+                memoryImageInput.disabled = !supabaseClient;
+                removeButton.disabled = false;
+            }
+        });
+        document.getElementById("remove-memory-image").addEventListener("click", () => {
+            clearMemoryImage();
+            document.getElementById("memory-image-status").textContent = "写真を外しました。";
+        });
         if (supabaseClient) {
             subscribeToRemotePosts();
             remoteReady = loadRemotePosts()
@@ -1418,7 +1732,7 @@
             event.preventDefault();
             const text = document.getElementById("memory-text").value.trim();
             if (!text) {
-                announceStatus(document.getElementById("memory-status"), "ひとこと入力するか、書かずに年表を見ていても大丈夫です。");
+                announceStatus(document.getElementById("memory-status"), "写真を添える場合も、思い出をひとこと入力してください。");
                 return;
             }
             const submitButton = memoryForm.querySelector('button[type="submit"]');
@@ -1427,12 +1741,15 @@
                 await sendPost({
                     kind: "memory",
                     name: nickname,
-                    month: selectedMonth,
-                    event: eventSelect.value,
+                    date: selectedDate,
+                    event: "",
                     text,
-                    color: selectedColor("memory-color")
+                    color: selectedColor("memory-color"),
+                    image: selectedMemoryImage
                 });
                 document.getElementById("memory-text").value = "";
+                clearMemoryImage();
+                document.getElementById("memory-image-status").textContent = "";
                 updateCounters();
                 announceStatus(
                     document.getElementById("memory-status"),
