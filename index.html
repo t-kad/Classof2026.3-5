@@ -31,9 +31,10 @@
         body {
             margin: 0;
             color: var(--ink);
-            background: var(--paper);
+            background: linear-gradient(135deg, var(--page-mood, var(--paper)), var(--paper) 72%);
             font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
             line-height: 1.7;
+            transition: background 700ms ease;
         }
 
         button,
@@ -329,10 +330,6 @@
         }
 
         .timeline-controls {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
             margin-bottom: 12px;
         }
 
@@ -342,229 +339,210 @@
             font-size: .85rem;
         }
 
-        .scroll-buttons {
-            display: flex;
-            gap: 8px;
-        }
-
-        .scroll-buttons button {
-            width: 42px;
-            height: 42px;
-            border: 1px solid #d6ddd8;
-            border-radius: 50%;
-            color: var(--ink);
-            background: #fff;
-            font-size: 1.2rem;
-        }
-
-        .timeline-scroll {
-            overflow-x: auto;
-            padding: 10px 2px 24px;
-            scrollbar-color: #b8c5bd #eeeae2;
-            scrollbar-width: thin;
-        }
-
-        .timeline {
+        .timeline-axis {
             position: relative;
-            display: grid;
-            grid-auto-columns: minmax(265px, 1fr);
-            grid-auto-flow: column;
-            gap: 16px;
-            width: max-content;
-            min-width: 100%;
-            padding: 26px 8px 8px;
-        }
-
-        .timeline::before {
-            position: absolute;
-            top: 10px;
-            right: 8px;
-            left: 8px;
-            height: 5px;
-            border-radius: 99px;
-            background: var(--year-gradient, linear-gradient(90deg, #85bdb3, #bad2a4 23%, #efcb7d 45%, #e99b87 65%, #b4a4ca 84%, #8aabb7));
-            content: "";
-        }
-
-        .month-card {
-            position: relative;
-            min-height: 315px;
-            padding: 21px 19px 17px;
-            border: 1px solid #e8e4dc;
-            border-radius: 17px;
-            background: rgb(255 255 255 / 90%);
-            box-shadow: 0 8px 24px rgb(23 45 58 / 5%);
-        }
-
-        .month-card::before {
-            position: absolute;
-            top: -23px;
-            left: 25px;
-            width: 13px;
-            height: 13px;
-            border: 3px solid var(--paper);
-            border-radius: 50%;
-            background: var(--month-color);
-            box-shadow: 0 0 0 2px var(--month-color);
-            content: "";
-        }
-
-        .month-card.is-selected {
-            border-color: var(--month-color);
-            box-shadow: 0 0 0 2px var(--month-color), 0 10px 26px rgb(23 45 58 / 8%);
-        }
-
-        .month-heading {
-            display: flex;
+            z-index: 3;
             width: 100%;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 8px;
-            padding: 0 0 11px;
-            border-bottom: 1px solid var(--line);
-            color: var(--ink);
-            text-align: left;
+            max-width: 760px;
+            min-width: 0;
+            height: 28px;
+            margin-bottom: 14px;
         }
 
-        .month-heading strong {
-            font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
-            font-size: 1.4rem;
-            font-weight: 500;
+        .timeline-axis::before {
+            position: absolute;
+            top: 12px;
+            right: 0;
+            left: 0;
+            height: 3px;
+            border-radius: 99px;
+            background: var(--axis-gradient, linear-gradient(90deg, #85bdb3, #bad2a4 23%, #efcb7d 45%, #e99b87 65%, #b4a4ca 84%, #8aabb7));
+            content: "";
         }
 
-        .month-heading span {
-            color: var(--muted);
-            font-size: .76rem;
-        }
-
-        .month-date-track {
-            position: relative;
-            margin: 4px 0 13px;
-        }
-
-        .month-date-range {
+        .timeline-date-range {
             position: relative;
             z-index: 1;
             display: block;
             width: 100%;
-            height: 24px;
+            height: 28px;
             margin: 0;
             appearance: none;
             background: transparent;
             cursor: pointer;
         }
 
-        .month-date-range::-webkit-slider-runnable-track {
+        .timeline-date-range::-webkit-slider-runnable-track {
             height: 4px;
             border-radius: 99px;
-            background: linear-gradient(90deg, #dfe5df, var(--month-color));
+            background: transparent;
         }
 
-        .month-date-range::-moz-range-track {
+        .timeline-date-range::-moz-range-track {
             height: 4px;
             border-radius: 99px;
-            background: linear-gradient(90deg, #dfe5df, var(--month-color));
+            background: transparent;
         }
 
-        .month-date-range::-webkit-slider-thumb {
-            width: 16px;
-            height: 16px;
+        .timeline-date-range::-webkit-slider-thumb {
+            width: 17px;
+            height: 17px;
             margin-top: -6px;
             appearance: none;
             border: 2px solid #fff;
             border-radius: 50%;
-            background: var(--month-color);
+            background: #537f79;
             box-shadow: 0 0 0 1px var(--ink);
         }
 
-        .month-date-range::-moz-range-thumb {
-            width: 12px;
-            height: 12px;
+        .timeline-date-range::-moz-range-thumb {
+            width: 13px;
+            height: 13px;
             border: 2px solid #fff;
             border-radius: 50%;
-            background: var(--month-color);
+            background: #537f79;
             box-shadow: 0 0 0 1px var(--ink);
         }
 
-        .month-date-markers {
+        .timeline-post-markers {
             position: absolute;
             z-index: 2;
-            top: 50%;
-            right: 7px;
-            left: 7px;
+            top: 11px;
+            left: 0;
+            width: 100%;
             height: 6px;
-            transform: translateY(-50%);
             pointer-events: none;
         }
 
-        .month-date-marker {
+        .timeline-post-marker {
             position: absolute;
             top: 0;
-            width: 6px;
-            height: 6px;
+            width: 7px;
+            height: 7px;
             border: 1px solid #fff;
             border-radius: 50%;
             background: var(--marker-color);
-            box-shadow: 0 0 0 1px rgb(23 45 58 / 30%);
+            box-shadow: 0 0 0 1px rgb(23 45 58 / 35%);
             transform: translateX(-50%);
         }
 
-        .month-date-hint {
-            margin: -6px 0 12px;
-            color: var(--muted);
-            font-size: .7rem;
+        .timeline-scroll {
+            overflow: visible;
+            padding: 10px 0 24px;
         }
 
-        .event-list {
+        .timeline {
+            position: relative;
             display: grid;
-            gap: 8px;
-            margin: 13px 0 14px;
+            gap: 13px;
+            width: 100%;
+            max-width: 760px;
+            min-width: 0;
+            padding: 8px 0;
         }
 
-        .event {
-            padding: 8px 10px;
-            border-radius: 8px;
-            background: #f5f2eb;
-            font-size: .8rem;
-            line-height: 1.5;
+        .timeline::before {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 8px;
+            width: 3px;
+            border-radius: 99px;
+            background: var(--year-gradient, linear-gradient(180deg, #85bdb3, #bad2a4 23%, #efcb7d 45%, #e99b87 65%, #b4a4ca 84%, #8aabb7));
+            content: "";
         }
 
-        .event time {
-            display: block;
+        .timeline-entry {
+            position: relative;
+            z-index: 1;
+            min-width: 0;
+            padding-left: 31px;
+        }
+
+        .timeline-entry::before {
+            position: absolute;
+            top: 11px;
+            left: 3px;
+            width: 11px;
+            height: 11px;
+            border: 2px solid var(--paper);
+            border-radius: 50%;
+            background: var(--entry-color);
+            box-shadow: 0 0 0 1px var(--entry-color);
+            content: "";
+        }
+
+        .event-frame {
+            width: 100%;
+            max-width: 600px;
+            padding: 8px;
+            border: 1px solid rgb(23 45 58 / 9%);
+            border-left: 3px solid var(--entry-color);
+            border-radius: 14px;
+            background: rgb(255 255 255 / 64%);
+        }
+
+        .event-point {
+            display: flex;
+            width: 100%;
+            max-width: 100%;
+            align-items: baseline;
+            gap: 10px;
+            padding: 7px 10px;
+            border: 0;
+            border-radius: 10px;
+            color: var(--ink);
+            background: transparent;
+            text-align: left;
+        }
+
+        .event-point:hover,
+        .event-point[aria-pressed="true"] {
+            background: #fff;
+        }
+
+        .event-point time {
+            flex: 0 0 auto;
             color: #90784f;
-            font-size: .73rem;
+            font-size: .75rem;
             font-weight: 700;
         }
 
-        .month-memory-count {
-            margin: auto 0 0;
-            color: var(--muted);
-            font-size: .75rem;
-        }
-
-        .empty-month {
-            margin: 18px 0;
-            color: #87918e;
+        .event-point span {
             font-size: .82rem;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
         }
 
-        .memory-stack {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: flex-start;
-            gap: 8px;
-            margin: 12px 0;
+        .event-memories {
+            display: grid;
+            gap: 9px;
+            padding: 4px 5px 5px;
+        }
+
+        .event-memory-entry {
+            min-width: 0;
+        }
+
+        .event-memory-entry:nth-child(even) {
+            margin-left: clamp(0px, 8%, 36px);
         }
 
         .memory-chip {
+            width: fit-content;
             max-width: 100%;
-            padding: 9px 11px;
+            padding: 10px 12px;
             border: 1px solid rgb(23 45 58 / 6%);
             border-radius: 12px 12px 12px 4px;
             background: var(--memory-color);
             box-shadow: 0 3px 8px rgb(23 45 58 / 7%);
             overflow-wrap: anywhere;
             transform: rotate(var(--tilt));
+        }
+
+        .memory-chip:hover {
+            position: relative;
+            z-index: 2;
         }
 
         .memory-chip p {
@@ -588,7 +566,7 @@
             margin-top: 4px;
             color: #45555a;
             font-size: .69rem;
-            text-align: right;
+            text-align: left;
         }
 
         .photo-field {
@@ -814,13 +792,6 @@
                 width: 100%;
             }
 
-            .timeline {
-                grid-auto-columns: minmax(255px, 82vw);
-            }
-
-            .timeline-controls {
-                align-items: flex-start;
-            }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -869,26 +840,23 @@
             <section class="section" id="timeline-section" aria-labelledby="timeline-heading">
                 <div class="section-heading">
                     <p class="eyebrow">APRIL 2026 — MARCH 2027</p>
-                    <h2 id="timeline-heading">みんなでたどる、12か月。</h2>
-                    <p>横にスクロールして一年を旅しよう。月ごとの目盛をタップして、その頃の気持ちを書き残せます。出来事がない日の思い出も歓迎です。</p>
+                    <h2 id="timeline-heading">行事とたどる、みんなの一年。</h2>
+                    <p>行事の日付は時期の目安。気になる行事や、そのあいだの好きな場所をタップして思い出を置けます。</p>
                 </div>
                 <p class="notice" id="timeline-notice">どんな気持ちも、あなたの大切な記憶です。書きたくないことは書かなくて大丈夫。</p>
                 <div class="timeline-controls">
-                    <p>目盛をタップして、思い出を置く日を選ぼう</p>
-                    <div class="scroll-buttons">
-                        <button type="button" id="timeline-prev" aria-label="前の月へ">←</button>
-                        <button type="button" id="timeline-next" aria-label="次の月へ">→</button>
-                    </div>
+                    <p>行事をタップするとその頃に。行事のあいだは上のつまみで選べます。</p>
                 </div>
-                <div class="timeline-scroll" id="timeline-scroll" tabindex="0" aria-label="2026年4月から2027年3月までの横スクロール年表">
-                    <div class="timeline" id="timeline"></div>
+                <div class="timeline-axis" id="timeline-axis">
+                    <div class="timeline-post-markers" id="timeline-post-markers" aria-hidden="true"></div>
+                    <input class="timeline-date-range" id="timeline-date-range" type="range" min="0" max="11999" value="0" aria-label="年表上の思い出を置く頃を選ぶ">
                 </div>
                 <form class="composer" id="memory-form">
                     <h3 id="composer-heading">この時期のことを残す</h3>
-                    <p id="composer-date-label">年表の目盛をタップして日付を選んでください。</p>
+                    <p id="composer-date-label">年表のつまみで、思い出を置く頃を選んでください。</p>
                     <div class="field">
                         <label class="field-label" for="memory-text">思い出・気持ち</label>
-                        <textarea id="memory-text" name="memory" maxlength="240" placeholder="この日の気持ちや、思い出をひとこと。"></textarea>
+                        <textarea id="memory-text" name="memory" maxlength="240" placeholder="この頃の気持ちや、思い出をひとこと。"></textarea>
                         <p class="counter"><span id="memory-count">0</span> / 240</p>
                     </div>
                     <div class="field photo-field">
@@ -906,6 +874,10 @@
                     <button class="primary" type="submit">この色と思い出を残す</button>
                     <p class="status" id="memory-status" aria-live="polite"></p>
                 </form>
+                <div class="timeline-scroll">
+                    <div class="timeline" id="timeline" role="list" aria-label="行事とみんなの思い出">
+                    </div>
+                </div>
                 <a class="jump-link" href="#letter-section">みんなへの言葉を残す <span aria-hidden="true">↓</span></a>
             </section>
 
@@ -989,6 +961,40 @@
             ] }
         ];
 
+        function schoolDateFromLabel(value) {
+            const match = /^(\d{1,2})\/(\d{1,2})$/.exec(value);
+            if (!match) {
+                throw new Error(`Invalid school event date: ${value}`);
+            }
+            const month = Number(match[1]);
+            const day = Number(match[2]);
+            const year = month >= 4 ? 2026 : 2027;
+            return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+        }
+
+        function parseSchoolEvent(dateRange, title) {
+            const [startLabel, endLabel = startLabel] = dateRange.split("〜");
+            const startDate = schoolDateFromLabel(startLabel);
+            const endDate = schoolDateFromLabel(endLabel);
+            if (endDate < startDate) {
+                throw new Error(`Invalid school event range: ${dateRange}`);
+            }
+            const midpoint = new Date(
+                (Date.parse(`${startDate}T00:00:00Z`) + Date.parse(`${endDate}T00:00:00Z`)) / 2
+            ).toISOString().slice(0, 10);
+            return { dateRange, title, startDate, endDate, midpoint };
+        }
+
+        const schoolEventMap = new Map();
+        months.forEach((month) => {
+            month.events.forEach(([dateRange, title]) => {
+                const event = parseSchoolEvent(dateRange, title);
+                schoolEventMap.set(`${event.startDate}|${event.endDate}|${title}`, event);
+            });
+        });
+        const schoolEvents = Array.from(schoolEventMap.values())
+            .sort((first, second) => first.midpoint.localeCompare(second.midpoint));
+
         const colors = [
             { name: "朝の空", value: "#b9dbe0" },
             { name: "若葉", value: "#c5dbb4" },
@@ -1006,6 +1012,9 @@
         ];
         const storageKey = "classof2026-memories-v1";
         const channel = "classof2026-memories";
+        const timelineSliderMax = 11999;
+        const timelineStart = Date.UTC(2026, 3, 6);
+        const timelineDayCount = (Date.UTC(2027, 2, 6) - timelineStart) / 86400000;
         const palette = colors.map((color) => color.value);
         let nickname = "";
         let selectedDate = "2026-04-06";
@@ -1016,6 +1025,9 @@
         let storageError = "";
         let remoteReady = Promise.resolve();
         let supabaseClient = null;
+        const timelineDateRange = document.getElementById("timeline-date-range");
+        const timelineAxis = document.getElementById("timeline-axis");
+        const timelinePostMarkers = document.getElementById("timeline-post-markers");
         const supabaseSettings = window.CLASSOF2026_SUPABASE || {};
         const remoteRequested = Boolean(supabaseSettings.url || supabaseSettings.anonKey);
 
@@ -1031,7 +1043,6 @@
 
         const promptList = document.getElementById("prompt-list");
         const timelineElement = document.getElementById("timeline");
-        const timelineScroll = document.getElementById("timeline-scroll");
         const welcomeForm = document.getElementById("welcome-form");
         const memoryForm = document.getElementById("memory-form");
         const letterForm = document.getElementById("letter-form");
@@ -1048,9 +1059,18 @@
                 && value <= "2027-03-05";
         }
 
-        function formatTimelineDate(value) {
-            const [year, month, day] = value.split("-").map(Number);
-            return `${year}年${month}月${day}日`;
+        function timelinePositionForDate(value) {
+            const offset = Math.round((Date.parse(`${value}T00:00:00Z`) - timelineStart) / 86400000);
+            return Math.max(0, Math.min(timelineSliderMax, Math.round(offset / (timelineDayCount - 1) * timelineSliderMax)));
+        }
+
+        function timelineDateFromPosition(position) {
+            const offset = Math.round(
+                Math.max(0, Math.min(timelineSliderMax, position)) / timelineSliderMax * (timelineDayCount - 1)
+            );
+            const date = new Date(timelineStart);
+            date.setUTCDate(date.getUTCDate() + offset);
+            return date.toISOString().slice(0, 10);
         }
 
         function monthDateRange(monthId) {
@@ -1070,12 +1090,13 @@
 
         function updateSelectedDate(date) {
             selectedDate = date;
-            document.getElementById("composer-date-label").textContent =
-                `${formatTimelineDate(date)}ごろの思い出を残します。`;
-            document.getElementById("composer-heading").textContent =
-                `${formatTimelineDate(date)}に色を置く`;
-            document.querySelectorAll(".month-card").forEach((card) => {
-                card.classList.toggle("is-selected", card.dataset.month === date.slice(0, 7));
+            timelineDateRange.value = String(timelinePositionForDate(date));
+            const month = months.find((item) => item.id === date.slice(0, 7));
+            timelineDateRange.setAttribute("aria-valuetext", `${month.short}ごろ`);
+            document.getElementById("composer-date-label").textContent = "この頃の思い出として残します。";
+            document.querySelectorAll(".event-point").forEach((button) => {
+                const isSelected = date >= button.dataset.startDate && date <= button.dataset.endDate;
+                button.setAttribute("aria-pressed", String(isSelected));
             });
         }
 
@@ -1446,27 +1467,57 @@
             });
         }
 
-        function renderEvents(month) {
-            const list = document.createElement("div");
-            list.className = "event-list";
-            month.events.forEach(([date, title]) => {
-                const event = document.createElement("div");
-                event.className = "event";
-                const time = document.createElement("time");
-                time.textContent = date;
-                const name = document.createElement("span");
-                name.textContent = title;
-                event.append(time, name);
-                list.append(event);
+        function renderEvent(event, eventMemories) {
+            const entry = document.createElement("div");
+            entry.className = "timeline-entry event-entry";
+            entry.style.setProperty(
+                "--entry-color",
+                months.find((month) => month.id === event.midpoint.slice(0, 7)).color
+            );
+            const frame = document.createElement("div");
+            frame.className = "event-frame";
+            const button = document.createElement("button");
+            button.className = "event-point";
+            button.type = "button";
+            button.dataset.startDate = event.startDate;
+            button.dataset.endDate = event.endDate;
+            button.setAttribute("aria-pressed", String(selectedDate >= event.startDate && selectedDate <= event.endDate));
+            button.setAttribute("aria-label", `${event.dateRange} ${event.title}の頃を選ぶ`);
+            const date = document.createElement("time");
+            date.dateTime = event.startDate;
+            date.textContent = event.dateRange;
+            const title = document.createElement("span");
+            title.textContent = event.title;
+            button.append(date, title);
+            button.addEventListener("click", () => {
+                updateSelectedDate(event.midpoint);
+                memoryForm.scrollIntoView({ behavior: "smooth", block: "center" });
             });
-            return list;
+            frame.append(button);
+            if (eventMemories.length) {
+                const postList = document.createElement("div");
+                postList.className = "event-memories";
+                postList.setAttribute("role", "list");
+                postList.setAttribute("aria-label", `${event.title}の思い出`);
+                eventMemories.forEach(({ memory, index }) => {
+                    const postEntry = document.createElement("div");
+                    postEntry.className = "event-memory-entry";
+                    postEntry.setAttribute("role", "listitem");
+                    postEntry.append(renderMemoryCard(memory, index));
+                    postList.append(postEntry);
+                });
+                frame.append(postList);
+            }
+            entry.append(frame);
+            entry.setAttribute("role", "listitem");
+            return entry;
         }
 
-        function renderMemory(memory, index) {
+        function renderMemoryCard(memory, index) {
             const chip = document.createElement("article");
             chip.className = "memory-chip";
             chip.style.setProperty("--memory-color", memory.color);
-            chip.style.setProperty("--tilt", `${(index % 5 - 2) * 1.2}deg`);
+            chip.style.setProperty("--tilt", `${((index * 7 + memory.text.length) % 9 - 4) * 1.1}deg`);
             if (memory.imagePath && supabaseClient) {
                 const photo = document.createElement("img");
                 photo.className = "memory-photo";
@@ -1480,8 +1531,7 @@
             const text = document.createElement("p");
             text.textContent = escapeText(memory.text);
             const author = document.createElement("small");
-            const dateLabel = isTimelineDate(memory.date) ? formatTimelineDate(memory.date) : "日付不明";
-            author.textContent = `${memory.name} · ${dateLabel}${memory.event ? ` · ${memory.event}` : ""}`;
+            author.textContent = memory.name;
             chip.append(text, author);
             const reportButton = createReportButton(memory.id);
             if (reportButton) {
@@ -1490,89 +1540,99 @@
             return chip;
         }
 
+        function renderMemory(memory, index) {
+            const entry = document.createElement("div");
+            entry.className = "timeline-entry memory-entry";
+            entry.style.setProperty("--entry-color", memory.color);
+            entry.setAttribute("role", "listitem");
+            entry.append(renderMemoryCard(memory, index));
+            return entry;
+        }
+
         function renderTimeline() {
             timelineElement.replaceChildren();
-            const gradientStops = months.map((month, index) => {
+            timelinePostMarkers.replaceChildren();
+            timelineElement.style.width = "100%";
+            timelineElement.style.gridTemplateColumns = "minmax(0, 1fr)";
+            timelineAxis.style.width = "100%";
+            timelineDateRange.max = String(timelineSliderMax);
+            memories.forEach((memory) => {
+                if (!isTimelineDate(memory.date)) {
+                    return;
+                }
+                const marker = document.createElement("span");
+                marker.className = "timeline-post-marker";
+                marker.style.left = `${timelinePositionForDate(memory.date) / Number(timelineDateRange.max) * 100}%`;
+                marker.style.setProperty("--marker-color", memory.color);
+                timelinePostMarkers.append(marker);
+            });
+            const gradientStops = months.map((month) => {
                 const monthMemories = memories.filter((memory) => memory.date?.slice(0, 7) === month.id);
                 const color = monthMemories.length
                     ? monthMemories[monthMemories.length - 1].color
                     : month.color;
-                return `${color} ${(index / (months.length - 1)) * 100}%`;
+                const { firstDay } = monthDateRange(month.id);
+                const monthStart = `${month.id}-${String(firstDay).padStart(2, "0")}`;
+                const position = timelinePositionForDate(monthStart) / timelineSliderMax * 100;
+                return `${color} ${position}%`;
             });
-            timelineElement.style.setProperty("--year-gradient", `linear-gradient(90deg, ${gradientStops.join(", ")})`);
-            months.forEach((month) => {
-                const card = document.createElement("article");
-                card.className = `month-card${month.id === selectedDate.slice(0, 7) ? " is-selected" : ""}`;
-                card.style.setProperty("--month-color", month.color);
-                card.dataset.month = month.id;
-
-                const heading = document.createElement("div");
-                heading.className = "month-heading";
-                const label = document.createElement("strong");
-                label.textContent = month.label;
-                const range = monthDateRange(month.id);
-                const monthItems = memories
-                    .filter((memory) => memory.date?.slice(0, 7) === month.id)
-                    .sort((first, second) =>
-                        first.date.localeCompare(second.date)
-                        || (first.createdAt || "").localeCompare(second.createdAt || "")
-                    );
-                const monthCount = document.createElement("span");
-                monthCount.textContent = `${monthItems.length} 件`;
-                heading.append(label, monthCount);
-
-                const track = document.createElement("div");
-                track.className = "month-date-track";
-                const markers = document.createElement("div");
-                markers.className = "month-date-markers";
-                markers.setAttribute("aria-hidden", "true");
-                monthItems.forEach((memory) => {
-                    const day = Number(memory.date.slice(-2));
-                    const marker = document.createElement("span");
-                    marker.className = "month-date-marker";
-                    marker.style.left = `${((day - range.firstDay) / Math.max(1, range.lastDay - range.firstDay)) * 100}%`;
-                    marker.style.setProperty("--marker-color", memory.color);
-                    markers.append(marker);
-                });
-                const dateRange = document.createElement("input");
-                dateRange.className = "month-date-range";
-                dateRange.type = "range";
-                dateRange.min = String(range.firstDay);
-                dateRange.max = String(range.lastDay);
-                dateRange.value = month.id === selectedDate.slice(0, 7)
-                    ? String(Number(selectedDate.slice(-2)))
-                    : String(Number(defaultDateForMonth(month.id).slice(-2)));
-                dateRange.setAttribute("aria-label", `${month.label}の目盛から思い出の日を選ぶ`);
-                dateRange.addEventListener("input", () => {
-                    updateSelectedDate(`${month.id}-${String(Number(dateRange.value)).padStart(2, "0")}`);
-                });
-                track.append(markers, dateRange);
-                const rangeHint = document.createElement("p");
-                rangeHint.className = "month-date-hint";
-                rangeHint.textContent = `${range.firstDay}日 〜 ${range.lastDay}日 · 目盛をタップして日付を選択`;
-
-                card.append(heading, track, rangeHint, renderEvents(month));
-                if (monthItems.length) {
-                    const stack = document.createElement("div");
-                    stack.className = "memory-stack";
-                    monthItems.forEach((memory, index) => stack.append(renderMemory(memory, index)));
-                    card.append(stack);
-                } else {
-                    const empty = document.createElement("p");
-                    empty.className = "empty-month";
-                    empty.textContent = "まだ色のついた思い出はありません";
-                    card.append(empty);
+            timelineElement.style.setProperty("--year-gradient", `linear-gradient(180deg, ${gradientStops.join(", ")})`);
+            timelineAxis.style.setProperty("--axis-gradient", `linear-gradient(90deg, ${gradientStops.join(", ")})`);
+            updatePageMood();
+            const eventMemories = new Map(schoolEvents.map((event) => [event, []]));
+            const standaloneMemories = [];
+            memories.forEach((memory, index) => {
+                if (!isTimelineDate(memory.date)) {
+                    return;
                 }
-                const count = document.createElement("p");
-                count.className = "month-memory-count";
-                count.textContent = `${monthItems.length} 件の思い出`;
-                card.append(count);
-                timelineElement.append(card);
+                const event = schoolEvents.find((item) =>
+                    memory.date >= item.startDate && memory.date <= item.endDate
+                );
+                if (event) {
+                    eventMemories.get(event).push({ memory, index });
+                } else {
+                    standaloneMemories.push({ kind: "memory", date: memory.date, memory, index });
+                }
+            });
+            eventMemories.forEach((posts) => posts.sort((first, second) =>
+                first.memory.date.localeCompare(second.memory.date)
+                || (first.memory.createdAt || "").localeCompare(second.memory.createdAt || "")
+            ));
+            const entries = [
+                ...schoolEvents.map((event) => ({ kind: "event", date: event.startDate, event })),
+                ...standaloneMemories
+            ].sort((first, second) =>
+                first.date.localeCompare(second.date)
+                || (first.kind === second.kind
+                    ? (first.memory?.createdAt || "").localeCompare(second.memory?.createdAt || "")
+                    : first.kind === "event" ? -1 : 1)
+            );
+            entries.forEach((entry) => {
+                timelineElement.append(
+                    entry.kind === "event"
+                        ? renderEvent(entry.event, eventMemories.get(entry.event))
+                        : renderMemory(entry.memory, entry.index)
+                );
             });
             updateSelectedDate(selectedDate);
         }
 
+        function updatePageMood() {
+            const posts = memories.concat(letters);
+            const postColors = posts.map((post) => post.color).filter((color) => palette.includes(color));
+            const colorsToBlend = postColors.length ? postColors : ["#fbf8f2"];
+            const rgb = [0, 1, 2].map((channel) => {
+                const average = colorsToBlend.reduce((sum, color) =>
+                    sum + Number.parseInt(color.slice(1 + channel * 2, 3 + channel * 2), 16), 0
+                ) / colorsToBlend.length;
+                const paper = [251, 248, 242][channel];
+                return Math.round(paper * 0.78 + average * 0.22);
+            });
+            document.documentElement.style.setProperty("--page-mood", `rgb(${rgb.join(" ")})`);
+        }
+
         function renderLetters() {
+            updatePageMood();
             const wall = document.getElementById("letter-wall");
             wall.replaceChildren();
             if (!letters.length) {
@@ -1793,11 +1853,8 @@
 
         document.getElementById("memory-text").addEventListener("input", updateCounters);
         document.getElementById("letter-text").addEventListener("input", updateCounters);
-        document.getElementById("timeline-prev").addEventListener("click", () => {
-            timelineScroll.scrollBy({ left: -300, behavior: "smooth" });
-        });
-        document.getElementById("timeline-next").addEventListener("click", () => {
-            timelineScroll.scrollBy({ left: 300, behavior: "smooth" });
+        timelineDateRange.addEventListener("input", () => {
+            updateSelectedDate(timelineDateFromPosition(Number(timelineDateRange.value)));
         });
         window.addEventListener("storage", (event) => {
             if (event.key === storageKey && event.newValue) {
