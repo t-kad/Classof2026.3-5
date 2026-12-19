@@ -188,7 +188,21 @@
         .prompt-list {
             display: grid;
             gap: 16px;
-            margin: 25px 0;
+            margin: 0 0 20px;
+        }
+
+        .optional-prompts {
+            margin: 20px 0;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .optional-prompts summary {
+            padding: 12px 0;
+            color: var(--muted);
+            cursor: pointer;
+            font-size: .88rem;
+            font-weight: 700;
         }
 
         .prompt {
@@ -299,6 +313,38 @@
             padding: 20px 0 90px;
         }
 
+        .page-nav {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .page-tab {
+            min-height: 44px;
+            padding: 8px 15px;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            color: var(--muted);
+            background: transparent;
+            font-weight: 700;
+        }
+
+        .page-tab[aria-current="page"] {
+            border-color: #d6e0da;
+            color: var(--ink);
+            background: #fff;
+            box-shadow: 0 2px 7px rgb(23 45 58 / 6%);
+        }
+
+        .page-tab-utility {
+            margin-left: auto;
+            font-size: .84rem;
+        }
+
         .section {
             padding: 58px 0;
             scroll-margin-top: 20px;
@@ -339,14 +385,29 @@
             font-size: .85rem;
         }
 
-        .timeline-axis {
-            position: relative;
-            z-index: 3;
+        .timeline-axis-slot {
+            position: sticky;
+            top: 0;
+            z-index: 10;
             width: 100%;
             max-width: 760px;
             min-width: 0;
             height: 28px;
             margin-bottom: 14px;
+        }
+
+        .timeline-axis {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 760px;
+            min-width: 0;
+            height: 28px;
+            margin-bottom: 14px;
+            border-radius: 8px;
+            background: rgb(251 248 242 / 94%);
+            box-shadow: 0 4px 12px rgb(23 45 58 / 9%);
+            backdrop-filter: blur(8px);
         }
 
         .timeline-axis::before {
@@ -517,49 +578,60 @@
         .timeline-gap {
             display: flex;
             width: 100%;
-            min-height: 48px;
+            min-height: 34px;
             align-items: center;
-            gap: 10px;
-            padding: 8px 12px;
-            border: 1px dashed rgb(23 45 58 / 22%);
-            border-radius: 12px;
+            padding: 4px 8px;
+            border: 0;
+            border-radius: 999px;
             color: #536765;
-            background: rgb(255 255 255 / 55%);
+            background: transparent;
             text-align: left;
         }
 
         .timeline-gap:hover {
-            border-color: var(--entry-color);
-            background: #fff;
+            background: rgb(255 255 255 / 65%);
         }
 
         .timeline-gap::before {
+            display: grid;
+            width: 24px;
+            height: 24px;
+            align-items: center;
+            justify-items: center;
+            border: 1px solid rgb(23 45 58 / 18%);
+            border-radius: 50%;
             flex: 0 0 auto;
             color: #537f79;
+            background: rgb(255 255 255 / 70%);
             content: "+";
-            font-size: 1.15rem;
+            font-size: 1rem;
             font-weight: 700;
             line-height: 1;
         }
 
-        .timeline-gap span {
-            display: grid;
-            font-size: .78rem;
-            line-height: 1.45;
-        }
-
-        .timeline-gap-date {
-            color: var(--ink);
-            font-weight: 700;
+        .timeline-gap:hover::before {
+            border-color: var(--entry-color);
+            background: #fff;
         }
 
         .event-memories {
-            display: grid;
-            gap: 9px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: 12px;
             padding: 4px 5px 5px;
         }
 
+        .memory-group-cards {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
         .event-memory-entry {
+            flex: 0 1 auto;
+            max-width: 100%;
             min-width: 0;
         }
 
@@ -583,10 +655,6 @@
             content: "";
             pointer-events: none;
             transform: translateX(-50%) rotate(-3deg);
-        }
-
-        .event-memory-entry:nth-child(even) {
-            margin-left: clamp(0px, 8%, 36px);
         }
 
         .memory-chip {
@@ -677,12 +745,50 @@
             text-underline-offset: 2px;
         }
 
+        .delete-button {
+            display: block;
+            min-height: 28px;
+            margin: 4px 0 0 auto;
+            padding: 2px 6px;
+            border: 0;
+            color: #a64f43;
+            background: transparent;
+            font-size: .7rem;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
         .composer {
             margin-top: 28px;
             padding: clamp(20px, 4vw, 32px);
             border: 1px solid #e6e1d8;
             border-radius: 18px;
             background: #fff;
+        }
+
+        .composer-disclosure {
+            margin-top: 24px;
+            overflow: hidden;
+            border: 1px solid #e6e1d8;
+            border-radius: 18px;
+            background: #fff;
+        }
+
+        .composer-disclosure > summary {
+            padding: 14px 20px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .composer-disclosure[open] > summary {
+            border-bottom: 1px solid #e6e1d8;
+        }
+
+        .composer-disclosure > .composer {
+            margin-top: 0;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
         }
 
         .composer h3 {
@@ -840,6 +946,39 @@
                 min-height: 76vh;
             }
 
+            .timeline-axis {
+                position: fixed;
+                top: auto;
+                bottom: max(10px, env(safe-area-inset-bottom, 0px));
+                left: 50%;
+                width: min(760px, calc(100vw - 24px));
+                height: 48px;
+                margin-bottom: 0;
+                border-radius: 12px;
+                box-shadow: 0 -4px 14px rgb(23 45 58 / 14%);
+                transform: translateX(-50%);
+            }
+
+            .timeline-axis-slot {
+                position: static;
+            }
+
+            .timeline-axis::before {
+                top: 22px;
+                right: 10px;
+                left: 10px;
+            }
+
+            .timeline-date-range {
+                height: 48px;
+            }
+
+            .timeline-post-markers {
+                top: 21px;
+                left: 10px;
+                width: calc(100% - 20px);
+            }
+
             .welcome {
                 margin-top: -50px;
             }
@@ -851,6 +990,15 @@
 
             .composer .primary {
                 width: 100%;
+            }
+
+            .page-tab {
+                padding-inline: 10px;
+                font-size: .84rem;
+            }
+
+            .page-tab-utility {
+                margin-left: 0;
             }
 
         }
@@ -868,7 +1016,7 @@
     </style>
 </head>
 <body>
-    <header class="hero" id="top">
+    <header class="hero" id="intro-hero">
         <div class="hero-inner">
             <p class="eyebrow">千葉県立国府台高校 3-5</p>
             <h1>3-5の、色と<br>記憶の一年。</h1>
@@ -884,13 +1032,16 @@
     <main>
         <section class="welcome" id="welcome" aria-labelledby="welcome-heading">
             <h2 id="welcome-heading">まずは、あなたのこと。</h2>
-            <p class="welcome-intro">ニックネームを教えてください。思い出は書けるものだけで大丈夫。パスして年表に進むこともできます。</p>
+            <p class="welcome-intro" id="welcome-intro">ニックネームを教えてください。思い出は書けるものだけで大丈夫。パスして年表に進むこともできます。</p>
             <form id="welcome-form">
                 <label class="field-label" for="nickname">ニックネーム <span aria-hidden="true">*</span></label>
                 <input id="nickname" name="nickname" type="text" maxlength="20" autocomplete="nickname" placeholder="みんなに呼ばれている名前" required>
-                <p class="hint">20文字まで。コメントにはこの名前が表示されます。</p>
+                <p class="hint">20文字まで。コメントにはこの名前が表示されます。登録すると、次回からこのブラウザーでは年表から開きます。</p>
 
-                <div class="prompt-list" id="prompt-list"></div>
+                <details class="optional-prompts" id="welcome-prompts">
+                    <summary>最初の思い出も書く（任意）</summary>
+                    <div class="prompt-list" id="prompt-list"></div>
+                </details>
                 <button class="primary" type="submit">年表を見にいく</button>
                 <p class="status" id="welcome-status" aria-live="polite"></p>
                 <p class="privacy-note" id="storage-note"></p>
@@ -898,6 +1049,11 @@
         </section>
 
         <div class="main-content content" id="main-content" hidden>
+            <nav class="page-nav" aria-label="ページ">
+                <button class="page-tab" type="button" data-page-target="timeline-section" aria-current="page">年表</button>
+                <button class="page-tab" type="button" data-page-target="letter-section">寄せ書き・門井からのコメント</button>
+                <button class="page-tab page-tab-utility" type="button" id="change-nickname">名前を変更</button>
+            </nav>
             <section class="section" id="timeline-section" aria-labelledby="timeline-heading">
                 <div class="section-heading">
                     <p class="eyebrow">APRIL 2026 — MARCH 2027</p>
@@ -905,74 +1061,83 @@
                     <p>行事の日付は時期の目安。気になる行事や、そのあいだの好きな場所をタップして思い出を置けます。</p>
                 </div>
                 <p class="notice" id="timeline-notice">どんな気持ちも、あなたの大切な記憶です。書きたくないことは書かなくて大丈夫。</p>
+                <p class="status" id="timeline-status" aria-live="polite" hidden></p>
                 <div class="timeline-controls">
-                    <p>行事の項目間をタップして思い出を追加。つまみで日付を調整できます。</p>
+                    <p>イベントや「＋」で時期を選べます。スライダーをドラッグすると年表が動き、画面スクロールに合わせてスライダーも動きます。</p>
                 </div>
-                <div class="timeline-axis" id="timeline-axis">
-                    <div class="timeline-post-markers" id="timeline-post-markers" aria-hidden="true"></div>
-                    <input class="timeline-date-range" id="timeline-date-range" type="range" min="0" max="11999" value="0" aria-label="年表上の思い出を置く頃を選ぶ">
-                </div>
-                <form class="composer" id="memory-form">
-                    <h3 id="composer-heading">この時期のことを残す</h3>
-                    <p id="composer-date-label">行事や項目間の期間を選ぶと、ここに思い出を置けます。</p>
-                    <div class="field">
-                        <label class="field-label" for="memory-text">思い出・気持ち</label>
-                        <textarea id="memory-text" name="memory" maxlength="240" placeholder="この頃の気持ちや、思い出をひとこと。"></textarea>
-                        <p class="counter"><span id="memory-count">0</span> / 240</p>
+                <div class="timeline-axis-slot">
+                    <div class="timeline-axis" id="timeline-axis">
+                        <div class="timeline-post-markers" id="timeline-post-markers" aria-hidden="true"></div>
+                        <input class="timeline-date-range" id="timeline-date-range" type="range" min="0" max="11999" value="0" aria-label="年表上の思い出を置く頃を選ぶ">
                     </div>
-                    <div class="field photo-field">
-                        <label class="field-label" for="memory-image">写真（任意）</label>
-                        <input id="memory-image" name="image" type="file" accept="image/jpeg,image/png,image/webp">
-                        <p class="hint">JPEG・PNG・WebP、元画像5MBまで。公開用のWebP画像に変換して位置情報などのメタデータを除きます。写真は公開されるため、人が写っている場合は本人の同意を得てください。</p>
-                        <div class="photo-preview" id="memory-image-preview" hidden>
-                            <img id="memory-image-preview-img" alt="投稿する写真のプレビュー">
-                            <button class="secondary" type="button" id="remove-memory-image">写真を外す</button>
+                </div>
+                <details class="composer-disclosure">
+                    <summary>この時期の思い出を追加する</summary>
+                    <form class="composer" id="memory-form">
+                        <h3 id="composer-heading">この時期のことを残す</h3>
+                        <p id="composer-date-label">行事や項目間の期間を選ぶと、ここに思い出を置けます。</p>
+                        <div class="field">
+                            <label class="field-label" for="memory-text">思い出・気持ち</label>
+                            <textarea id="memory-text" name="memory" maxlength="240" placeholder="この頃の気持ちや、思い出をひとこと。"></textarea>
+                            <p class="counter"><span id="memory-count">0</span> / 240</p>
                         </div>
-                        <p class="status" id="memory-image-status" aria-live="polite"></p>
-                    </div>
-                    <span class="field-label">今の気持ちに近い色</span>
-                    <div class="color-picker" role="radiogroup" aria-label="思い出の色" data-color-picker="memory-color"></div>
-                    <button class="primary" type="submit">この色と思い出を残す</button>
-                    <p class="status" id="memory-status" aria-live="polite"></p>
-                </form>
+                        <div class="field photo-field">
+                            <label class="field-label" for="memory-image">写真（任意）</label>
+                            <input id="memory-image" name="image" type="file" accept="image/jpeg,image/png,image/webp">
+                            <p class="hint">JPEG・PNG・WebP、元画像5MBまで。公開用のWebP画像に変換して位置情報などのメタデータを除きます。写真は公開されるため、人が写っている場合は本人の同意を得てください。</p>
+                            <div class="photo-preview" id="memory-image-preview" hidden>
+                                <img id="memory-image-preview-img" alt="投稿する写真のプレビュー">
+                                <button class="secondary" type="button" id="remove-memory-image">写真を外す</button>
+                            </div>
+                            <p class="status" id="memory-image-status" aria-live="polite"></p>
+                        </div>
+                        <span class="field-label">今の気持ちに近い色</span>
+                        <div class="color-picker" role="radiogroup" aria-label="思い出の色" data-color-picker="memory-color"></div>
+                        <button class="primary" type="submit">この色と思い出を残す</button>
+                        <p class="status" id="memory-status" aria-live="polite"></p>
+                    </form>
+                </details>
                 <div class="timeline-scroll">
                     <div class="timeline" id="timeline" role="list" aria-label="行事とみんなの思い出">
                     </div>
                 </div>
-                <a class="jump-link" href="#letter-section">みんなへの言葉を残す <span aria-hidden="true">↓</span></a>
+                <a class="jump-link" href="#letter-section" data-page-target="letter-section">みんなへの言葉を残す <span aria-hidden="true">↓</span></a>
             </section>
 
-            <section class="section letter-section" id="letter-section" aria-labelledby="letter-heading">
+            <section class="section letter-section" id="letter-section" aria-labelledby="letter-heading" hidden>
                 <div class="section-heading">
                     <p class="eyebrow">A LITTLE NOTE FOR EVERYONE</p>
-                    <h2 id="letter-heading">最後に、みんなへ。</h2>
+                    <h2 id="letter-heading">みんなへの言葉と、門井からのコメント。</h2>
                     <p>今、クラスのみんなに伝えたいことをひとこと。あなたが選んだ色で、寄せ書きが少しずつ育っていきます。</p>
                 </div>
-                <form class="composer" id="letter-form">
-                    <div class="composer-fields">
-                        <div class="field">
-                            <label class="field-label" for="letter-nickname">ニックネーム</label>
-                            <input id="letter-nickname" type="text" maxlength="20" readonly>
+                <details class="composer-disclosure">
+                    <summary>みんなへの言葉を投稿する</summary>
+                    <form class="composer" id="letter-form">
+                        <div class="composer-fields">
+                            <div class="field">
+                                <label class="field-label" for="letter-nickname">ニックネーム</label>
+                                <input id="letter-nickname" type="text" maxlength="20" readonly>
+                            </div>
+                            <div class="field">
+                                <label class="field-label" for="letter-text">みんなに伝えたいこと</label>
+                                <textarea id="letter-text" maxlength="240" placeholder="ありがとう、でも、これからのことでも。あなたの言葉でどうぞ。"></textarea>
+                                <p class="counter"><span id="letter-count">0</span> / 240</p>
+                            </div>
                         </div>
-                        <div class="field">
-                            <label class="field-label" for="letter-text">みんなに伝えたいこと</label>
-                            <textarea id="letter-text" maxlength="240" placeholder="ありがとう、でも、これからのことでも。あなたの言葉でどうぞ。"></textarea>
-                            <p class="counter"><span id="letter-count">0</span> / 240</p>
-                        </div>
-                    </div>
-                    <span class="field-label">あなたの言葉の色</span>
-                    <div class="color-picker" role="radiogroup" aria-label="寄せ書きの色" data-color-picker="letter-color"></div>
-                    <button class="primary" type="submit">この言葉をみんなへ送る</button>
-                    <p class="status" id="letter-status" aria-live="polite"></p>
-                </form>
+                        <span class="field-label">あなたの言葉の色</span>
+                        <div class="color-picker" role="radiogroup" aria-label="寄せ書きの色" data-color-picker="letter-color"></div>
+                        <button class="primary" type="submit">この言葉をみんなへ送る</button>
+                        <p class="status" id="letter-status" aria-live="polite"></p>
+                    </form>
+                </details>
                 <div class="letter-wall" id="letter-wall" aria-live="polite"></div>
 
                 <aside class="teacher-note" aria-labelledby="teacher-heading">
                     <p class="eyebrow" id="teacher-heading">FROM YOUR HOMEROOM TEACHER</p>
                     <blockquote>やりたいことを実現できるよう、努力しながらこれからを楽しんでほしい。</blockquote>
-                    <p class="signature">担任より</p>
+                    <p class="signature">門井より</p>
                 </aside>
-                <a class="top-link" href="#timeline-section">↑ 年表に戻る</a>
+                <a class="top-link" href="#timeline-section" data-page-target="timeline-section">↑ 年表に戻る</a>
             </section>
         </div>
     </main>
@@ -1072,13 +1237,22 @@
             { id: "welcome-festival", date: "2026-09-05", event: "鴻陵祭・中後夜祭", title: "鴻陵祭の思い出や気持ちは？" }
         ];
         const storageKey = "classof2026-memories-v1";
+        const nicknameStorageKey = "classof2026-nickname-v1";
+        const postOwnerStorageKey = "classof2026-post-owners-v1";
         const channel = "classof2026-memories";
+        const pageIds = ["timeline-section", "letter-section"];
         const timelineSliderMax = 11999;
         const timelineStart = Date.UTC(2026, 3, 6);
         const timelineDayCount = (Date.UTC(2027, 2, 6) - timelineStart) / 86400000;
         const palette = colors.map((color) => color.value);
         let nickname = "";
+        let nicknameStorageError = "";
+        let isChangingNickname = false;
         let selectedDate = "2026-04-06";
+        let isTimelinePointerDragging = false;
+        let isTimelineUserScrolling = false;
+        let timelineScrollSyncFrame = 0;
+        let timelineUserScrollTimer = 0;
         let memories = [];
         let letters = [];
         let selectedMemoryImage = null;
@@ -1149,6 +1323,26 @@
             return `${monthId}-${String(day).padStart(2, "0")}`;
         }
 
+        function loadSavedNickname() {
+            try {
+                const savedNickname = localStorage.getItem(nicknameStorageKey);
+                const value = typeof savedNickname === "string" ? savedNickname.trim() : "";
+                return value.length > 0 && value.length <= 20 ? value : "";
+            } catch (error) {
+                nicknameStorageError = "ニックネームをこのブラウザーから読み込めませんでした。";
+                return "";
+            }
+        }
+
+        function saveNickname(value) {
+            try {
+                localStorage.setItem(nicknameStorageKey, value);
+                nicknameStorageError = "";
+            } catch (error) {
+                nicknameStorageError = "ニックネームを保存できませんでした。次回は再入力が必要です。";
+            }
+        }
+
         function formatTimelineDate(value) {
             const [, month, day] = value.split("-").map(Number);
             return `${month}月${day}日`;
@@ -1164,6 +1358,117 @@
                 const isSelected = date >= button.dataset.startDate && date <= button.dataset.endDate;
                 button.setAttribute("aria-pressed", String(isSelected));
             });
+        }
+
+        function scrollTimelineToDate(date, behavior = "smooth") {
+            const target = Array.from(timelineElement.children).find((entry) => {
+                if (entry.dataset.startDate && entry.dataset.endDate
+                    && date >= entry.dataset.startDate && date <= entry.dataset.endDate) {
+                    return true;
+                }
+                return Array.from(entry.querySelectorAll(".memory-chip"))
+                    .some((chip) => chip.dataset.date === date);
+            });
+            if (target) {
+                target.scrollIntoView({ behavior, block: "center" });
+            }
+        }
+
+        function updateTimelineDateFromScroll() {
+            if (document.getElementById("timeline-section").hidden) {
+                return;
+            }
+            const entries = Array.from(timelineElement.children)
+                .filter((entry) => entry.dataset.startDate && entry.dataset.endDate);
+            if (!entries.length) {
+                return;
+            }
+            const axisRect = timelineAxis.getBoundingClientRect();
+            const focusStart = axisRect.top <= window.innerHeight / 2
+                ? Math.max(0, axisRect.bottom)
+                : 0;
+            const focusEnd = axisRect.top > window.innerHeight / 2
+                ? Math.min(window.innerHeight, axisRect.top)
+                : window.innerHeight;
+            const focusY = focusStart < focusEnd
+                ? (focusStart + focusEnd) / 2
+                : window.innerHeight / 2;
+            let closestEntry = null;
+            let closestRect = null;
+            let closestDistance = Infinity;
+            entries.forEach((entry) => {
+                const rect = entry.getBoundingClientRect();
+                const distance = focusY < rect.top
+                    ? rect.top - focusY
+                    : focusY > rect.bottom
+                        ? focusY - rect.bottom
+                        : 0;
+                if (distance < closestDistance) {
+                    closestEntry = entry;
+                    closestRect = rect;
+                    closestDistance = distance;
+                }
+            });
+            if (!closestEntry || !closestRect) {
+                return;
+            }
+            const startTime = Date.parse(`${closestEntry.dataset.startDate}T00:00:00Z`);
+            const endTime = Date.parse(`${closestEntry.dataset.endDate}T00:00:00Z`);
+            const progress = Math.max(
+                0,
+                Math.min(1, (focusY - closestRect.top) / Math.max(1, closestRect.height))
+            );
+            const dateOffset = Math.round((endTime - startTime) / 86400000 * progress);
+            const date = new Date(startTime + dateOffset * 86400000).toISOString().slice(0, 10);
+            if (date !== selectedDate) {
+                updateSelectedDate(date);
+            }
+        }
+
+        function beginTimelineScrollSync() {
+            isTimelineUserScrolling = true;
+            window.clearTimeout(timelineUserScrollTimer);
+            timelineUserScrollTimer = window.setTimeout(() => {
+                isTimelineUserScrolling = false;
+            }, 250);
+        }
+
+        function markTimelineUserScroll(event) {
+            if (!timelineAxis.contains(event.target)) {
+                beginTimelineScrollSync();
+            }
+        }
+
+        function pauseTimelineScrollSync() {
+            isTimelineUserScrolling = false;
+            window.clearTimeout(timelineUserScrollTimer);
+        }
+
+        function syncTimelineDateOnScroll() {
+            if (!isTimelineUserScrolling || isTimelinePointerDragging || timelineScrollSyncFrame) {
+                return;
+            }
+            window.clearTimeout(timelineUserScrollTimer);
+            timelineUserScrollTimer = window.setTimeout(() => {
+                isTimelineUserScrolling = false;
+            }, 250);
+            timelineScrollSyncFrame = window.requestAnimationFrame(() => {
+                timelineScrollSyncFrame = 0;
+                if (isTimelineUserScrolling && !isTimelinePointerDragging) {
+                    updateTimelineDateFromScroll();
+                }
+            });
+        }
+
+        function openMemoryComposer(date) {
+            pauseTimelineScrollSync();
+            updateSelectedDate(date);
+            const disclosure = memoryForm.closest("details");
+            if (!disclosure) {
+                throw new Error("思い出の投稿フォームが見つかりません。");
+            }
+            disclosure.open = true;
+            memoryForm.scrollIntoView({ behavior: "smooth", block: "center" });
         }
 
         function clearMemoryImage() {
@@ -1270,6 +1575,182 @@
             return button;
         }
 
+        function readPostOwnerTokens() {
+            let serialized;
+            try {
+                serialized = localStorage.getItem(postOwnerStorageKey);
+            } catch (error) {
+                throw new Error("この端末から削除情報を読み込めませんでした。");
+            }
+            if (!serialized) {
+                return {};
+            }
+            try {
+                const tokens = JSON.parse(serialized);
+                if (!tokens || typeof tokens !== "object" || Array.isArray(tokens)) {
+                    throw new Error("Invalid post owner data");
+                }
+                return tokens;
+            } catch (error) {
+                throw new Error("この端末の削除情報を読み取れませんでした。");
+            }
+        }
+
+        function writePostOwnerTokens(tokens) {
+            try {
+                localStorage.setItem(postOwnerStorageKey, JSON.stringify(tokens));
+            } catch (error) {
+                throw new Error("削除情報をこの端末に保存できません。ブラウザーの保存設定を確認してください。");
+            }
+        }
+
+        function getPostOwnerToken(postId) {
+            let token;
+            try {
+                token = localStorage.getItem(`${postOwnerStorageKey}-${postId}`);
+                if (token === null) {
+                    token = readPostOwnerTokens()[postId];
+                    if (token !== undefined) {
+                        savePostOwnerToken(postId, token);
+                    }
+                }
+            } catch (error) {
+                throw new Error("この端末から削除情報を読み込めませんでした。");
+            }
+            if (token === undefined) {
+                return null;
+            }
+            if (token === null) {
+                return null;
+            }
+            if (typeof token !== "string" || !/^[0-9a-f]{64}$/.test(token)) {
+                throw new Error("この投稿の削除情報が壊れているため削除できません。");
+            }
+            return token;
+        }
+
+        function savePostOwnerToken(postId, token) {
+            try {
+                localStorage.setItem(`${postOwnerStorageKey}-${postId}`, token);
+            } catch (error) {
+                throw new Error("削除情報をこの端末に保存できません。ブラウザーの保存設定を確認してください。");
+            }
+        }
+
+        function removePostOwnerToken(postId) {
+            try {
+                localStorage.removeItem(`${postOwnerStorageKey}-${postId}`);
+            } catch (error) {
+                throw new Error("この端末の削除情報を消去できませんでした。");
+            }
+            const tokens = readPostOwnerTokens();
+            if (tokens[postId] !== undefined) {
+                delete tokens[postId];
+                writePostOwnerTokens(tokens);
+            }
+        }
+
+        function randomHex(byteLength) {
+            if (!window.crypto || typeof window.crypto.getRandomValues !== "function") {
+                throw new Error("このブラウザーでは安全な削除情報を作成できません。");
+            }
+            const bytes = new Uint8Array(byteLength);
+            window.crypto.getRandomValues(bytes);
+            return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+        }
+
+        function createPostId() {
+            if (!window.crypto || typeof window.crypto.getRandomValues !== "function") {
+                throw new Error("このブラウザーでは安全な削除情報を作成できません。");
+            }
+            const bytes = new Uint8Array(16);
+            if (window.crypto.randomUUID) {
+                return window.crypto.randomUUID();
+            }
+            window.crypto.getRandomValues(bytes);
+            bytes[6] = (bytes[6] & 0x0f) | 0x40;
+            bytes[8] = (bytes[8] & 0x3f) | 0x80;
+            const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+            return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+        }
+
+        function showPostOwnerError(kind, error) {
+            const statusId = kind === "memory" ? "timeline-status" : "letter-status";
+            const status = document.getElementById(statusId);
+            status.hidden = false;
+            announceStatus(status, error.message);
+        }
+
+        function removePostFromCollection(postId, kind) {
+            const collection = kind === "memory" ? memories : letters;
+            const index = collection.findIndex((post) => post.id === postId);
+            if (index < 0) {
+                return;
+            }
+            const [removedPost] = collection.splice(index, 1);
+            if (!supabaseClient && !saveData()) {
+                collection.splice(index, 0, removedPost);
+                throw new Error(storageError);
+            }
+            if (kind === "memory") {
+                renderTimeline();
+            } else {
+                renderLetters();
+            }
+        }
+
+        function createDeleteButton(postId, kind) {
+            if (typeof postId !== "string" || !postId) {
+                return null;
+            }
+            let ownerToken = null;
+            if (supabaseClient) {
+                try {
+                    ownerToken = getPostOwnerToken(postId);
+                } catch (error) {
+                    showPostOwnerError(kind, error);
+                    return null;
+                }
+                if (!ownerToken) {
+                    return null;
+                }
+            }
+
+            const button = document.createElement("button");
+            button.className = "delete-button";
+            button.type = "button";
+            button.textContent = "削除";
+            button.setAttribute("aria-label", "自分の投稿を削除");
+            button.addEventListener("click", async () => {
+                if (!window.confirm("この投稿を削除しますか？この操作は取り消せません。")) {
+                    return;
+                }
+                button.disabled = true;
+                try {
+                    let cleanupWarning = "";
+                    if (supabaseClient) {
+                        const { data, error } = await supabaseClient.functions.invoke("submit-post", {
+                            body: { kind: "delete", post_id: postId, owner_token: ownerToken }
+                        });
+                        if (error || !data || !data.deleted) {
+                            throw new Error(error && error.message ? error.message : "投稿を削除できませんでした。");
+                        }
+                        try {
+                            removePostOwnerToken(postId);
+                        } catch (error) {
+                            cleanupWarning = "投稿は削除しましたが、この端末の削除情報を消去できませんでした。";
+                        }
+                    }
+                    removePostFromCollection(postId, kind);
+                    window.alert(cleanupWarning || "投稿を削除しました。");
+                } catch (error) {
+                    window.alert(error.message || "投稿を削除できませんでした。");
+                    button.disabled = false;
+                }
+            });
+            return button;
+        }
+
         function savedData() {
             return { memories, letters };
         }
@@ -1277,16 +1758,24 @@
         function saveData() {
             try {
                 localStorage.setItem(storageKey, JSON.stringify(savedData()));
-                if ("BroadcastChannel" in window) {
-                    const syncChannel = new BroadcastChannel(channel);
-                    syncChannel.postMessage(savedData());
-                    syncChannel.close();
-                }
-                return true;
             } catch (error) {
                 storageError = "保存できませんでした。ブラウザーの保存設定を確認してください。";
                 return false;
             }
+            if ("BroadcastChannel" in window) {
+                let syncChannel;
+                try {
+                    syncChannel = new BroadcastChannel(channel);
+                    syncChannel.postMessage(savedData());
+                } catch (error) {
+                    console.error("Could not synchronize saved data with other tabs:", error);
+                } finally {
+                    if (syncChannel) {
+                        syncChannel.close();
+                    }
+                }
+            }
+            return true;
         }
 
         function setStorageNotes() {
@@ -1395,7 +1884,12 @@
                 if (post.image && post.kind !== "memory") {
                     throw new Error("写真は思い出の投稿に添付できます。");
                 }
+                const postId = createPostId();
+                const ownerToken = randomHex(32);
+                savePostOwnerToken(postId, ownerToken);
                 const payload = {
+                    post_id: postId,
+                    owner_token: ownerToken,
                     kind: post.kind,
                     nickname: post.name,
                     month_key: post.date ? post.date.slice(0, 7) : null,
@@ -1536,6 +2030,8 @@
         function renderEvent(event, eventMemories) {
             const entry = document.createElement("div");
             entry.className = "timeline-entry event-entry";
+            entry.dataset.startDate = event.startDate;
+            entry.dataset.endDate = event.endDate;
             entry.style.setProperty(
                 "--entry-color",
                 months.find((month) => month.id === event.midpoint.slice(0, 7)).color
@@ -1556,8 +2052,7 @@
             title.textContent = event.title;
             button.append(date, title);
             button.addEventListener("click", () => {
-                updateSelectedDate(event.midpoint);
-                memoryForm.scrollIntoView({ behavior: "smooth", block: "center" });
+                openMemoryComposer(event.midpoint);
             });
             frame.append(button);
             if (eventMemories.length) {
@@ -1582,6 +2077,8 @@
         function renderTimelineGap(startDate, endDate) {
             const entry = document.createElement("div");
             entry.className = "timeline-entry";
+            entry.dataset.startDate = startDate;
+            entry.dataset.endDate = endDate;
             entry.style.setProperty(
                 "--entry-color",
                 months.find((month) => month.id === startDate.slice(0, 7)).color
@@ -1590,19 +2087,14 @@
             const button = document.createElement("button");
             button.className = "timeline-gap";
             button.type = "button";
-            const range = document.createElement("span");
-            range.className = "timeline-gap-date";
-            range.textContent = `${formatTimelineDate(startDate)}〜${formatTimelineDate(endDate)}`;
-            const label = document.createElement("span");
-            label.textContent = "行事のない期間に思い出を追加";
-            button.setAttribute("aria-label", `${range.textContent}、行事のない期間に思い出を追加`);
-            button.append(range, label);
+            const dateRange = `${formatTimelineDate(startDate)}〜${formatTimelineDate(endDate)}`;
+            button.setAttribute("aria-label", `${dateRange}、行事のない期間に思い出を追加`);
+            button.title = `${dateRange}の思い出を追加`;
             const midpoint = new Date(
                 (Date.parse(`${startDate}T00:00:00Z`) + Date.parse(`${endDate}T00:00:00Z`)) / 2
             ).toISOString().slice(0, 10);
             button.addEventListener("click", () => {
-                updateSelectedDate(midpoint);
-                memoryForm.scrollIntoView({ behavior: "smooth", block: "center" });
+                openMemoryComposer(midpoint);
             });
             entry.append(button);
             return entry;
@@ -1611,6 +2103,7 @@
         function renderMemoryCard(memory, index) {
             const chip = document.createElement("article");
             chip.className = "memory-chip";
+            chip.dataset.date = memory.date;
             chip.style.setProperty("--memory-color", memory.color);
             chip.style.setProperty("--tilt", `${((index * 7 + memory.text.length) % 9 - 4) * 1.1}deg`);
             if (memory.imagePath && supabaseClient) {
@@ -1632,15 +2125,41 @@
             if (reportButton) {
                 chip.append(reportButton);
             }
+            const deleteButton = createDeleteButton(memory.id, "memory");
+            if (deleteButton) {
+                chip.append(deleteButton);
+            }
             return chip;
         }
 
         function renderMemory(memory, index) {
             const entry = document.createElement("div");
             entry.className = "timeline-entry memory-entry";
+            entry.dataset.startDate = memory.date;
+            entry.dataset.endDate = memory.date;
             entry.style.setProperty("--entry-color", memory.color);
             entry.setAttribute("role", "listitem");
             entry.append(renderMemoryCard(memory, index));
+            return entry;
+        }
+
+        function renderMemoryGroup(group) {
+            const entry = document.createElement("div");
+            entry.className = "timeline-entry memory-entry";
+            entry.dataset.startDate = group[0].date;
+            entry.dataset.endDate = group[group.length - 1].date;
+            entry.style.setProperty("--entry-color", group[0].memory.color);
+            entry.setAttribute("role", "listitem");
+            const cards = document.createElement("div");
+            cards.className = "memory-group-cards";
+            cards.setAttribute("role", "list");
+            cards.setAttribute("aria-label", "行事のない期間の思い出");
+            group.forEach(({ memory, index }) => {
+                const card = renderMemoryCard(memory, index);
+                card.setAttribute("role", "listitem");
+                cards.append(card);
+            });
+            entry.append(cards);
             return entry;
         }
 
@@ -1649,7 +2168,6 @@
             timelinePostMarkers.replaceChildren();
             timelineElement.style.width = "100%";
             timelineElement.style.gridTemplateColumns = "minmax(0, 1fr)";
-            timelineAxis.style.width = "100%";
             timelineDateRange.max = String(timelineSliderMax);
             memories.forEach((memory) => {
                 if (!isTimelineDate(memory.date)) {
@@ -1722,15 +2240,29 @@
                 || entryOrder[first.kind] - entryOrder[second.kind]
                 || (first.memory?.createdAt || "").localeCompare(second.memory?.createdAt || "")
             );
-            entries.forEach((entry) => {
-                timelineElement.append(
-                    entry.kind === "event"
-                        ? renderEvent(entry.event, eventMemories.get(entry.event))
-                        : entry.kind === "gap"
-                            ? renderTimelineGap(entry.startDate, entry.endDate)
+            for (let index = 0; index < entries.length;) {
+                const entry = entries[index];
+                if (entry.kind === "event") {
+                    timelineElement.append(renderEvent(entry.event, eventMemories.get(entry.event)));
+                    index += 1;
+                } else if (entry.kind === "gap") {
+                    timelineElement.append(renderTimelineGap(entry.startDate, entry.endDate));
+                    index += 1;
+                } else {
+                    const group = [entry];
+                    let nextIndex = index + 1;
+                    while (nextIndex < entries.length && entries[nextIndex].kind === "memory") {
+                        group.push(entries[nextIndex]);
+                        nextIndex += 1;
+                    }
+                    timelineElement.append(
+                        group.length > 1
+                            ? renderMemoryGroup(group)
                             : renderMemory(entry.memory, entry.index)
-                );
-            });
+                    );
+                    index = nextIndex;
+                }
+            }
             updateSelectedDate(selectedDate);
         }
 
@@ -1773,6 +2305,10 @@
                 if (reportButton) {
                     card.append(reportButton);
                 }
+                const deleteButton = createDeleteButton(letter.id, "letter");
+                if (deleteButton) {
+                    card.append(deleteButton);
+                }
                 wall.append(card);
             });
         }
@@ -1782,16 +2318,63 @@
             document.getElementById("letter-count").textContent = String(document.getElementById("letter-text").value.length);
         }
 
-        function showMain() {
+        function setActivePage(pageId) {
+            if (!pageIds.includes(pageId)) {
+                throw new Error(`Unknown page: ${pageId}`);
+            }
+            pauseTimelineScrollSync();
+            pageIds.forEach((id) => {
+                document.getElementById(id).hidden = id !== pageId;
+            });
+            document.querySelectorAll(".page-nav [data-page-target]").forEach((button) => {
+                if (button.dataset.pageTarget === pageId) {
+                    button.setAttribute("aria-current", "page");
+                } else {
+                    button.removeAttribute("aria-current");
+                }
+            });
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            if (pageId === "timeline-section") {
+                beginTimelineScrollSync();
+                window.requestAnimationFrame(updateTimelineDateFromScroll);
+            }
+        }
+
+        function showMain(pageId = "timeline-section") {
+            document.getElementById("intro-hero").hidden = true;
             document.getElementById("welcome").hidden = true;
             document.getElementById("main-content").hidden = false;
             document.getElementById("letter-nickname").value = nickname;
             renderTimeline();
             renderLetters();
-            if (storageError) {
-                document.getElementById("memory-status").textContent = storageError;
-            }
-            document.getElementById("timeline-section").scrollIntoView({ behavior: "smooth" });
+            setActivePage(pageId);
+            const statusMessage = nicknameStorageError || storageError;
+            const timelineStatus = document.getElementById("timeline-status");
+            timelineStatus.textContent = statusMessage;
+            timelineStatus.hidden = !statusMessage;
+            isChangingNickname = false;
+        }
+
+        function showWelcome(changeNickname = false) {
+            document.getElementById("intro-hero").hidden = false;
+            document.getElementById("welcome").hidden = false;
+            document.getElementById("main-content").hidden = true;
+            document.getElementById("welcome-heading").textContent = changeNickname
+                ? "ニックネームを変更"
+                : "まずは、あなたのこと。";
+            document.getElementById("welcome-intro").textContent = changeNickname
+                ? "新しいニックネームを登録すると、年表ページに戻ります。"
+                : "ニックネームを教えてください。思い出は書けるものだけで大丈夫。パスして年表に進むこともできます。";
+            const welcomePrompts = document.getElementById("welcome-prompts");
+            welcomePrompts.hidden = changeNickname;
+            welcomePrompts.open = false;
+            document.getElementById("nickname").value = nickname;
+            document.getElementById("welcome-form").querySelector('button[type="submit"]').textContent = changeNickname
+                ? "年表に戻る"
+                : "年表を見にいく";
+            document.getElementById("welcome-status").textContent = "";
+            isChangingNickname = changeNickname;
+            window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
         function collectPromptMemories() {
@@ -1886,8 +2469,9 @@
             }
             const submitButton = welcomeForm.querySelector('button[type="submit"]');
             submitButton.disabled = true;
+            saveNickname(nickname);
             await remoteReady;
-            const pendingPosts = collectPromptMemories();
+            const pendingPosts = isChangingNickname ? [] : collectPromptMemories();
             let firstError = "";
             for (const post of pendingPosts) {
                 try {
@@ -1897,12 +2481,12 @@
                     break;
                 }
             }
+            submitButton.disabled = false;
             showMain();
-            if (firstError) {
-                document.getElementById("memory-status").textContent = firstError;
-            } else if (storageError) {
-                document.getElementById("memory-status").textContent = storageError;
-            }
+            const statusMessage = firstError || nicknameStorageError || storageError;
+            const timelineStatus = document.getElementById("timeline-status");
+            timelineStatus.textContent = statusMessage;
+            timelineStatus.hidden = !statusMessage;
         });
 
         memoryForm.addEventListener("submit", async (event) => {
@@ -1970,9 +2554,44 @@
 
         document.getElementById("memory-text").addEventListener("input", updateCounters);
         document.getElementById("letter-text").addEventListener("input", updateCounters);
-        timelineDateRange.addEventListener("input", () => {
-            updateSelectedDate(timelineDateFromPosition(Number(timelineDateRange.value)));
+        window.addEventListener("wheel", markTimelineUserScroll, { passive: true });
+        window.addEventListener("touchmove", markTimelineUserScroll, { passive: true });
+        window.addEventListener("keydown", (event) => {
+            const scrollKeys = ["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "];
+            const target = event.target;
+            if (scrollKeys.includes(event.key)
+                && !(target instanceof Element && target.closest("input, textarea, select, button, [contenteditable='true']"))) {
+                markTimelineUserScroll(event);
+            }
         });
+        window.addEventListener("scroll", syncTimelineDateOnScroll, { passive: true });
+        timelineDateRange.addEventListener("pointerdown", () => {
+            pauseTimelineScrollSync();
+            isTimelinePointerDragging = true;
+        });
+        window.addEventListener("pointerup", () => {
+            isTimelinePointerDragging = false;
+        });
+        window.addEventListener("pointercancel", () => {
+            isTimelinePointerDragging = false;
+        });
+        timelineDateRange.addEventListener("input", () => {
+            pauseTimelineScrollSync();
+            updateSelectedDate(timelineDateFromPosition(Number(timelineDateRange.value)));
+            if (isTimelinePointerDragging) {
+                scrollTimelineToDate(selectedDate, "instant");
+            }
+        });
+        timelineDateRange.addEventListener("change", () => {
+            scrollTimelineToDate(selectedDate);
+        });
+        document.querySelectorAll("[data-page-target]").forEach((link) => {
+            link.addEventListener("click", (event) => {
+                event.preventDefault();
+                setActivePage(link.dataset.pageTarget);
+            });
+        });
+        document.getElementById("change-nickname").addEventListener("click", () => showWelcome(true));
         window.addEventListener("storage", (event) => {
             if (event.key === storageKey && event.newValue) {
                 try {
@@ -1985,6 +2604,11 @@
         if ("BroadcastChannel" in window) {
             const syncChannel = new BroadcastChannel(channel);
             syncChannel.addEventListener("message", (event) => syncOtherTabs(event.data));
+        }
+        const savedNickname = loadSavedNickname();
+        if (savedNickname) {
+            nickname = savedNickname;
+            remoteReady.then(() => showMain("timeline-section"));
         }
     </script>
 </body>

@@ -18,6 +18,7 @@ type PostInput = {
     body?: unknown;
     color?: unknown;
     post_id?: unknown;
+    owner_token?: unknown;
 };
 
 function jsonResponse(body: unknown, status: number, origin: string) {
@@ -38,6 +39,15 @@ function isNonEmptyText(value: unknown, maxLength: number): value is string {
         && value === value.trim()
         && value.length > 0
         && value.length <= maxLength;
+}
+
+function isPostId(value: unknown): value is string {
+    return typeof value === "string"
+        && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
+}
+
+function isOwnerToken(value: unknown): value is string {
+    return typeof value === "string" && /^[0-9a-f]{64}$/.test(value);
 }
 
 function isTimelineDate(value: unknown): value is string {
@@ -73,6 +83,13 @@ function isWebp(bytes: Uint8Array): boolean {
 async function hashFingerprint(secret: string, address: string): Promise<string> {
     const bytes = new TextEncoder().encode(`${secret}:${address}`);
     const digest = await crypto.subtle.digest("SHA-256", bytes);
+    return Array.from(new Uint8Array(digest))
+        .map((byte) => byte.toString(16).padStart(2, "0"))
+        .join("");
+}
+
+async function hashOwnerToken(token: string): Promise<string> {
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token));
     return Array.from(new Uint8Array(digest))
         .map((byte) => byte.toString(16).padStart(2, "0"))
         .join("");
@@ -146,7 +163,9 @@ Deno.serve(async (request) => {
                 timeline_date: form.get("timeline_date"),
                 event: form.get("event"),
                 body: form.get("body"),
-                color: form.get("color")
+                color: form.get("color"),
+                post_id: form.get("post_id"),
+                owner_token: form.get("owner_token")
             };
         } else {
             const rawBody = await request.text();
@@ -159,7 +178,10 @@ Deno.serve(async (request) => {
         return jsonResponse({ error: "投稿データを読み取れませんでした。" }, 400, origin);
     }
 
+    let validatedAction: "report" | "delete" | null = null;
     let validatedPostId: string | null = null;
+    let validatedCreatePostId: string | null = null;
+    let validatedOwnerToken: string | null = null;
     let validatedKind: "memory" | "letter" | null = null;
     let validatedMonthKey: string | null = null;
     let validatedDate: string | null = null;
@@ -168,15 +190,21 @@ Deno.serve(async (request) => {
     let event = "";
     let color = "";
 
-    if (input.kind === "report") {
+    if (input.kind === "report" || input.kind === "delete") {
         if (imageFile) {
-            return jsonResponse({ error: "通報に写真は添付できません。" }, 400, origin);
+            return jsonResponse({ error: "この操作に写真は添付できません。" }, 400, origin);
         }
-        if (typeof input.post_id !== "string"
-            || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(input.post_id)) {
-            return jsonResponse({ error: "通報する投稿を確認できませんでした。" }, 400, origin);
+        if (!isPostId(input.post_id)) {
+            return jsonResponse({ error: "対象の投稿を確認できませんでした。" }, 400, origin);
         }
+        validatedAction = input.kind;
         validatedPostId = input.post_id;
+        if (input.kind === "delete") {
+            if (!isOwnerToken(input.owner_token)) {
+                return jsonResponse({ error: "投稿の削除情報を確認できませんでした。" }, 400, origin);
+            }
+            validatedOwnerToken = input.owner_token;
+        }
     } else {
         nickname = typeof input.nickname === "string" ? input.nickname.trim() : "";
         body = typeof input.body === "string" ? input.body.trim() : "";
@@ -217,6 +245,11 @@ Deno.serve(async (request) => {
         } else {
             return jsonResponse({ error: "投稿の種類を確認してください。" }, 400, origin);
         }
+        if (!isPostId(input.post_id) || !isOwnerToken(input.owner_token)) {
+            return jsonResponse({ error: "投稿の削除情報を作成できませんでした。再度お試しください。" }, 400, origin);
+        }
+        validatedCreatePostId = input.post_id;
+        validatedOwnerToken = input.owner_token;
     }
 
     const address = request.headers.get("cf-connecting-ip")
@@ -240,7 +273,7 @@ Deno.serve(async (request) => {
         return jsonResponse({ error: "短時間に投稿できる回数を超えました。少し待ってからお試しください。" }, 429, origin);
     }
 
-    if (validatedPostId) {
+    if (validatedAction === "report" && validatedPostId) {
         const { data: targetPost, error: lookupError } = await client
             .from("posts")
             .select("id")
@@ -264,7 +297,60 @@ Deno.serve(async (request) => {
         return jsonResponse({ reported: true }, 201, origin);
     }
 
-    if (!validatedKind) {
+    if (validatedAction === "delete" && validatedPostId && validatedOwnerToken) {
+        const tokenHash = await hashOwnerToken(validatedOwnerToken);
+        const { data: ownership, error: ownershipError } = await client
+            .from("post_owners")
+            .select("token_hash")
+            .eq("post_id", validatedPostId)
+            .maybeSingle();
+        if (ownershipError) {
+            console.error("Post owner lookup failed:", ownershipError.message);
+            return jsonResponse({ error: "投稿を削除できませんでした。時間をおいて再度お試しください。" }, 503, origin);
+        }
+        if (!ownership || ownership.token_hash !== tokenHash) {
+            return jsonResponse({ error: "投稿を削除できません。削除情報が一致しないか、投稿が見つかりません。" }, 403, origin);
+        }
+
+        const { data: targetPost, error: lookupError } = await client
+            .from("posts")
+            .select("image_path")
+            .eq("id", validatedPostId)
+            .maybeSingle();
+        if (lookupError) {
+            console.error("Post deletion lookup failed:", lookupError.message);
+            return jsonResponse({ error: "投稿を削除できませんでした。時間をおいて再度お試しください。" }, 503, origin);
+        }
+        if (!targetPost) {
+            return jsonResponse({ error: "投稿を削除できません。削除情報が一致しないか、投稿が見つかりません。" }, 403, origin);
+        }
+        if (targetPost.image_path) {
+            const { error: imageError } = await client.storage
+                .from("memory-photos")
+                .remove([targetPost.image_path]);
+            if (imageError) {
+                console.error("Post image deletion failed:", imageError.message);
+                return jsonResponse({ error: "投稿の写真を削除できませんでした。時間をおいて再度お試しください。" }, 503, origin);
+            }
+        }
+
+        const { data: deletedPost, error: deleteError } = await client
+            .from("posts")
+            .delete()
+            .eq("id", validatedPostId)
+            .select("id")
+            .maybeSingle();
+        if (deleteError) {
+            console.error("Post deletion failed:", deleteError.message);
+            return jsonResponse({ error: "投稿を削除できませんでした。時間をおいて再度お試しください。" }, 503, origin);
+        }
+        if (!deletedPost) {
+            return jsonResponse({ error: "投稿を削除できません。削除情報が一致しないか、投稿が見つかりません。" }, 403, origin);
+        }
+        return jsonResponse({ deleted: true }, 200, origin);
+    }
+
+    if (!validatedKind || !validatedCreatePostId || !validatedOwnerToken) {
         return jsonResponse({ error: "投稿の種類を確認してください。" }, 400, origin);
     }
 
@@ -291,6 +377,7 @@ Deno.serve(async (request) => {
     const { data: post, error: insertError } = await client
         .from("posts")
         .insert({
+            id: validatedCreatePostId,
             kind: validatedKind,
             nickname,
             month_key: validatedMonthKey,
@@ -314,6 +401,32 @@ Deno.serve(async (request) => {
             }
         }
         return jsonResponse({ error: "投稿を保存できませんでした。時間をおいて再度お試しください。" }, 503, origin);
+    }
+
+    const { error: ownerInsertError } = await client
+        .from("post_owners")
+        .insert({
+            post_id: validatedCreatePostId,
+            token_hash: await hashOwnerToken(validatedOwnerToken)
+        });
+    if (ownerInsertError) {
+        console.error("Post owner token insert failed:", ownerInsertError.message);
+        const { error: rollbackError } = await client
+            .from("posts")
+            .delete()
+            .eq("id", validatedCreatePostId);
+        if (rollbackError) {
+            console.error("Post rollback after owner token failure failed:", rollbackError.message);
+        }
+        if (imagePath) {
+            const { error: cleanupError } = await client.storage
+                .from("memory-photos")
+                .remove([imagePath]);
+            if (cleanupError) {
+                console.error("Uploaded photo cleanup failed:", cleanupError.message);
+            }
+        }
+        return jsonResponse({ error: "投稿の削除情報を保存できませんでした。時間をおいて再度お試しください。" }, 503, origin);
     }
 
     return jsonResponse({ post }, 201, origin);

@@ -98,6 +98,15 @@ create table if not exists public.post_reports (
     created_at timestamptz not null default now()
 );
 
+create table if not exists public.post_owners (
+    post_id uuid primary key references public.posts (id) on delete cascade,
+    token_hash text not null check (token_hash ~ '^[0-9a-f]{64}$')
+);
+
+alter table public.post_owners enable row level security;
+revoke all on public.post_owners from public, anon, authenticated;
+grant select, insert, delete on public.post_owners to service_role;
+
 create index if not exists post_reports_created_at_idx
     on public.post_reports (created_at);
 
