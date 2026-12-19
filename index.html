@@ -563,6 +563,28 @@
             min-width: 0;
         }
 
+        .event-memory-entry .memory-chip,
+        .memory-entry .memory-chip {
+            position: relative;
+            padding-top: 16px;
+            border-radius: 2px;
+            box-shadow: 2px 4px 9px rgb(23 45 58 / 14%);
+        }
+
+        .event-memory-entry .memory-chip::before,
+        .memory-entry .memory-chip::before {
+            position: absolute;
+            top: -6px;
+            left: 50%;
+            width: 42px;
+            height: 12px;
+            border: 1px solid rgb(130 125 105 / 18%);
+            background: rgb(255 255 255 / 58%);
+            content: "";
+            pointer-events: none;
+            transform: translateX(-50%) rotate(-3deg);
+        }
+
         .event-memory-entry:nth-child(even) {
             margin-left: clamp(0px, 8%, 36px);
         }
