@@ -176,7 +176,7 @@ begin
         end
     returning attempts into current_attempts;
 
-    return current_attempts <= 20;
+    return current_attempts <= 100;
 end;
 $$;
 
