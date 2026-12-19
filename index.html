@@ -514,6 +514,45 @@
             overflow-wrap: anywhere;
         }
 
+        .timeline-gap {
+            display: flex;
+            width: 100%;
+            min-height: 48px;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            border: 1px dashed rgb(23 45 58 / 22%);
+            border-radius: 12px;
+            color: #536765;
+            background: rgb(255 255 255 / 55%);
+            text-align: left;
+        }
+
+        .timeline-gap:hover {
+            border-color: var(--entry-color);
+            background: #fff;
+        }
+
+        .timeline-gap::before {
+            flex: 0 0 auto;
+            color: #537f79;
+            content: "+";
+            font-size: 1.15rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .timeline-gap span {
+            display: grid;
+            font-size: .78rem;
+            line-height: 1.45;
+        }
+
+        .timeline-gap-date {
+            color: var(--ink);
+            font-weight: 700;
+        }
+
         .event-memories {
             display: grid;
             gap: 9px;
@@ -845,7 +884,7 @@
                 </div>
                 <p class="notice" id="timeline-notice">どんな気持ちも、あなたの大切な記憶です。書きたくないことは書かなくて大丈夫。</p>
                 <div class="timeline-controls">
-                    <p>行事をタップするとその頃に。行事のあいだは上のつまみで選べます。</p>
+                    <p>行事の項目間をタップして思い出を追加。つまみで日付を調整できます。</p>
                 </div>
                 <div class="timeline-axis" id="timeline-axis">
                     <div class="timeline-post-markers" id="timeline-post-markers" aria-hidden="true"></div>
@@ -853,7 +892,7 @@
                 </div>
                 <form class="composer" id="memory-form">
                     <h3 id="composer-heading">この時期のことを残す</h3>
-                    <p id="composer-date-label">年表のつまみで、思い出を置く頃を選んでください。</p>
+                    <p id="composer-date-label">行事や項目間の期間を選ぶと、ここに思い出を置けます。</p>
                     <div class="field">
                         <label class="field-label" for="memory-text">思い出・気持ち</label>
                         <textarea id="memory-text" name="memory" maxlength="240" placeholder="この頃の気持ちや、思い出をひとこと。"></textarea>
@@ -1088,12 +1127,17 @@
             return `${monthId}-${String(day).padStart(2, "0")}`;
         }
 
+        function formatTimelineDate(value) {
+            const [, month, day] = value.split("-").map(Number);
+            return `${month}月${day}日`;
+        }
+
         function updateSelectedDate(date) {
             selectedDate = date;
             timelineDateRange.value = String(timelinePositionForDate(date));
-            const month = months.find((item) => item.id === date.slice(0, 7));
-            timelineDateRange.setAttribute("aria-valuetext", `${month.short}ごろ`);
-            document.getElementById("composer-date-label").textContent = "この頃の思い出として残します。";
+            const dateLabel = formatTimelineDate(date);
+            timelineDateRange.setAttribute("aria-valuetext", dateLabel);
+            document.getElementById("composer-date-label").textContent = `${dateLabel}ごろの思い出として残します。`;
             document.querySelectorAll(".event-point").forEach((button) => {
                 const isSelected = date >= button.dataset.startDate && date <= button.dataset.endDate;
                 button.setAttribute("aria-pressed", String(isSelected));
@@ -1513,6 +1557,35 @@
             return entry;
         }
 
+        function renderTimelineGap(startDate, endDate) {
+            const entry = document.createElement("div");
+            entry.className = "timeline-entry";
+            entry.style.setProperty(
+                "--entry-color",
+                months.find((month) => month.id === startDate.slice(0, 7)).color
+            );
+            entry.setAttribute("role", "listitem");
+            const button = document.createElement("button");
+            button.className = "timeline-gap";
+            button.type = "button";
+            const range = document.createElement("span");
+            range.className = "timeline-gap-date";
+            range.textContent = `${formatTimelineDate(startDate)}〜${formatTimelineDate(endDate)}`;
+            const label = document.createElement("span");
+            label.textContent = "行事のない期間に思い出を追加";
+            button.setAttribute("aria-label", `${range.textContent}、行事のない期間に思い出を追加`);
+            button.append(range, label);
+            const midpoint = new Date(
+                (Date.parse(`${startDate}T00:00:00Z`) + Date.parse(`${endDate}T00:00:00Z`)) / 2
+            ).toISOString().slice(0, 10);
+            button.addEventListener("click", () => {
+                updateSelectedDate(midpoint);
+                memoryForm.scrollIntoView({ behavior: "smooth", block: "center" });
+            });
+            entry.append(button);
+            return entry;
+        }
+
         function renderMemoryCard(memory, index) {
             const chip = document.createElement("article");
             chip.className = "memory-chip";
@@ -1601,17 +1674,39 @@
             const entries = [
                 ...schoolEvents.map((event) => ({ kind: "event", date: event.startDate, event })),
                 ...standaloneMemories
-            ].sort((first, second) =>
+            ];
+            schoolEvents.slice(1).forEach((event, index) => {
+                const previousEvent = schoolEvents[index];
+                const startDate = new Date(`${previousEvent.endDate}T00:00:00Z`);
+                startDate.setUTCDate(startDate.getUTCDate() + 1);
+                const endDate = new Date(`${event.startDate}T00:00:00Z`);
+                endDate.setUTCDate(endDate.getUTCDate() - 1);
+                const gapStart = startDate.toISOString().slice(0, 10);
+                const gapEnd = endDate.toISOString().slice(0, 10);
+                if (gapStart <= gapEnd) {
+                    entries.push({
+                        kind: "gap",
+                        date: new Date(
+                            (Date.parse(`${gapStart}T00:00:00Z`) + Date.parse(`${gapEnd}T00:00:00Z`)) / 2
+                        ).toISOString().slice(0, 10),
+                        startDate: gapStart,
+                        endDate: gapEnd
+                    });
+                }
+            });
+            const entryOrder = { event: 0, gap: 1, memory: 2 };
+            entries.sort((first, second) =>
                 first.date.localeCompare(second.date)
-                || (first.kind === second.kind
-                    ? (first.memory?.createdAt || "").localeCompare(second.memory?.createdAt || "")
-                    : first.kind === "event" ? -1 : 1)
+                || entryOrder[first.kind] - entryOrder[second.kind]
+                || (first.memory?.createdAt || "").localeCompare(second.memory?.createdAt || "")
             );
             entries.forEach((entry) => {
                 timelineElement.append(
                     entry.kind === "event"
                         ? renderEvent(entry.event, eventMemories.get(entry.event))
-                        : renderMemory(entry.memory, entry.index)
+                        : entry.kind === "gap"
+                            ? renderTimelineGap(entry.startDate, entry.endDate)
+                            : renderMemory(entry.memory, entry.index)
                 );
             });
             updateSelectedDate(selectedDate);
